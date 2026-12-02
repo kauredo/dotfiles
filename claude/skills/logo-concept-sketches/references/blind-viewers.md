@@ -78,7 +78,7 @@ The after version stays when two of three critics pick it and its fit median hol
 
 ## Running blind agents
 
-- **Images** sit in a folder inside the workspace with a neutral name (`blind-<hex>`), not the project path: the Read tool refuses `/tmp`, and a path naming the brand tells viewers the answer.
+- **Images** for each batch are copied into a **blind folder**, a folder inside the workspace with a neutral name (`blind-<hex>`), not the project path: the Read tool refuses `/tmp`, and a path naming the brand tells viewers the answer. The blind folder holds only what viewers read, so it is a throwaway copy. Write the replies into the run folder beside `STATE.md`, decode any A/B pairs from `<dir>.mapping.json`, then delete the blind folder and the mapping. A batch is done when its replies sit in the run folder and its blind folder is gone: one month of runs left 71 blind folders across the home directory and the workspace.
 - **Replies** cut off near 4,000 characters are lost. Ask for two or three lines per number, and write each batch's answers to files before the next batch starts: one run lost a whole critic round this way.
 - **Calls** carry three agents each and finish inside about eight minutes; the runs that died were the ones blocked longest. Append a line to a `STATE.md` after every stage, so a killed run resumes from disk and no completed round is repeated.
 - **Claims** about a file or a fix are checked on disk: two helper agents reported fixes that never touched the file.

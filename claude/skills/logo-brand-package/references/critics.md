@@ -4,7 +4,7 @@ The setup is the sketch skill's (`../logo-concept-sketches/references/blind-view
 
 ## Keep them blind
 
-- Copy what they read into a folder with a neutral name, `<scratchpad>/blind-<openssl rand -hex 4>/`: a path like `brand/casas/` tells them the concept before they look.
+- Copy what they read into a blind folder, set up and deleted as `blind-viewers.md` says under "Running blind agents": a path like `brand/casas/` tells them the concept before they look.
 - Name each piece by what it is ("a tote bag"), never by what it should read as ("the stems become the handle"). Intent in the prompt is the reading they then report back.
 
 ## A round
