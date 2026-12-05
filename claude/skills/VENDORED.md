@@ -84,7 +84,7 @@ https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
 
 | Skill | Local changes |
 |---|---|
-| ui-ux-pro-max | plugin-root paths replaced with the cross-tool `~/.agents/skills` path; em dashes replaced; `data/landing.csv` row 14 (Pricing-Focused Landing) names the recommended plan instead of filling its card |
+| ui-ux-pro-max | plugin-root paths replaced with the cross-tool `~/.agents/skills` path; em dashes replaced; `data/landing.csv` row 14 (Pricing-Focused Landing) names the recommended plan instead of filling its card; Step 1b falls back to awesome-design-md and getdesign.md when Refero has no entry |
 
 Only the `ui-ux-pro-max` runtime skill is vendored, including its search scripts,
 data, and references. The plugin's other specialist skills and development files
@@ -273,7 +273,7 @@ https://github.com/nutlope/hallmark, `04977e1` (v2.0.0), 2026-11-22
 
 | Skill | Local changes |
 |---|---|
-| hallmark | description rewritten to fire only when named and to defer to `build-ui`; `agents/openai.yaml` dropped; `scripts/capture.mjs` renders light unless `--dark` (upstream follows the machine's scheme), and with `--full` scrolls the page first so lazy images and scroll reveals load |
+| hallmark | description rewritten to fire only when named and to defer to `build-ui`; `agents/openai.yaml` dropped; `scripts/capture.mjs` renders light unless `--dark` (upstream follows the machine's scheme), and with `--full` scrolls the page first so lazy images and scroll reveals load; Pre-flight treats a root `DESIGN.md` with an `analyzedBy:` line as a borrowed reference, not a locked system |
 
 The skill folder only (`skills/hallmark/`: references, the 50 themes with their
 pictures, scripts, the photo library index). The site, eval harness and plugin

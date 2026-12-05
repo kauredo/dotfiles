@@ -78,7 +78,7 @@ If the user (or the brief) names a specific real product or site as a reference 
 curl -s "https://styles.refero.design/<slug>"   # try the product's slug directly
 ```
 
-If the plain slug 404s, browse `https://styles.refero.design/?sort=popular` or search from the homepage. If `refero-styles-mcp-server` is configured (see this skill's README), prefer its `refero_match_style`/`refero_get_design_md` tools over manual fetches  -  they score matches by mood/keyword/color instead of guessing a slug. Use the fetched DESIGN.md as a concrete constraint feeding into Step 2 below, not as a template to clone verbatim.
+If the plain slug 404s, browse `https://styles.refero.design/?sort=popular` or search from the homepage. If `refero-styles-mcp-server` is configured (see this skill's README), prefer its `refero_match_style`/`refero_get_design_md` tools over manual fetches  -  they score matches by mood/keyword/color instead of guessing a slug. When Refero has no entry, fetch VoltAgent's awesome-design-md copy: `curl -s "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/<slug>/DESIGN.md"`. Its entries hosted on getdesign.md live at `https://getdesign.md/<domain>/design-md` (e.g. `linear.app`), a web page with the DESIGN.md embedded in it. Use the fetched DESIGN.md as a concrete constraint feeding into Step 2 below, not as a template to clone verbatim.
 
 ### Step 2: Generate Design System (REQUIRED for new pages/projects)
 
