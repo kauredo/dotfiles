@@ -2,7 +2,7 @@
 
 ## Personal Knowledge Base
 
-Personal projects, tasks, or life organization: check my Obsidian vault at `~/Notes/`, starting with `AGENDA.md` for current priorities and open threads. The vault's own `CLAUDE.md` has the full instructions.
+Personal projects, tasks, or life organization: check my Obsidian vault at `~/Notes/`, starting with `AGENDA.md` for current priorities and open threads. The vault's own `AGENTS.md` has the full instructions.
 
 ---
 
