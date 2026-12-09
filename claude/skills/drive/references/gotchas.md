@@ -15,6 +15,7 @@ Learned driving Buzz (a Tauri app), Zen, Sentry, PostHog and macOS dialogs.
 - **A click landed before the field was ready** and half the text went elsewhere ("Alert t"). Select-all then paste again: `$D key a command && $D paste "..."`.
 - **Emoji and accented text arrive as mojibake** without UTF-8: `paste` already sets `LANG=en_US.UTF-8`; raw `pbcopy` calls must too.
 - **A field reorganises the form** (a dropdown adds a value box, a list grows). Re-shoot before clicking the next field instead of reusing old coordinates.
+- **A slow field received the old clipboard.** `paste` restores the clipboard 0.4 s after Cmd+V, and a sluggish web field can read it after the restore. Re-shoot the field, and paste again after a click on it. The restore keeps plain text only, so an image the user had copied is gone after any `paste`.
 - **Typing into a search box then clicking a result**: wait ~1 s for results; the first result often sits where the empty state was.
 
 ## Dialogs

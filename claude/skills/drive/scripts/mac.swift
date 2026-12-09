@@ -8,13 +8,14 @@
 //   mac scroll X Y DY      scroll at X,Y; negative DY scrolls down
 //   mac ink FILE.png       horizontal span in px of dark pixels: tells "a field
 //                          holds text" from "empty" without reading the text
+//   mac width              main display's width in points, the one screencapture shoots
 import AppKit
 import CoreGraphics
 import Foundation
 
 let a = CommandLine.arguments
 func fail(_ m: String) -> Never { FileHandle.standardError.write((m + "\n").data(using: .utf8)!); exit(2) }
-guard a.count >= 2 else { fail("usage: mac click|rclick|move|scroll|ink ...") }
+guard a.count >= 2 else { fail("usage: mac click|rclick|move|scroll|ink|width ...") }
 
 func point() -> CGPoint {
   guard a.count >= 4, let x = Double(a[2]), let y = Double(a[3]) else { fail("need X Y") }
@@ -50,6 +51,8 @@ case "ink":
     }
   }}
   print(hi < 0 ? 0 : hi - lo)
+case "width":
+  print(Int(CGDisplayBounds(CGMainDisplayID()).width))
 default:
   fail("unknown command \(a[1])")
 }

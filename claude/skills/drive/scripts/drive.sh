@@ -26,9 +26,6 @@ mac() {
   "$BIN" "$@"
 }
 
-points_width() {
-  osascript -e 'tell application "Finder" to get bounds of window of desktop' | awk -F', ' '{print $3}'
-}
 
 keycode() {
   case "$1" in
@@ -59,8 +56,8 @@ case "$cmd" in
     sleep "$delay"
     if [ -n "$region" ]; then screencapture -x -R"$region" "$out"; else screencapture -x "$out"; fi
     if [ -n "$max" ]; then sips -Z "$max" "$out" >/dev/null
-    elif [ -z "$region" ]; then sips -Z "$(points_width)" "$out" >/dev/null
-    else sips -Z "$(echo "$region" | cut -d, -f3)" "$out" >/dev/null; fi ;;
+    elif [ -z "$region" ]; then sips --resampleWidth "$(mac width)" "$out" >/dev/null
+    else sips --resampleWidth "$(echo "$region" | cut -d, -f3)" "$out" >/dev/null; fi ;;
   click|rclick|move|scroll|ink) mac "$cmd" "$@" ;;
   paste) printf '%s' "$1" | paste_text ;;
   paste-file) paste_text < "$1" ;;
