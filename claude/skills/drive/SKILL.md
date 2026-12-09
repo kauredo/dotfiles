@@ -26,7 +26,7 @@ Text goes in with `paste`, not by typing: macOS autocorrect rewrites typed words
 
 A screenshot you read enters the transcript for good. When a page shows a token, key or webhook secret:
 
-- **Never shoot the region that shows it.** Shoot a crop that excludes it (`$D shot out.png 0.5 X,Y,W,H`), or a whole screen downscaled to ~380 px wide, which locates buttons but can't be read.
+- **Never shoot the region that shows it.** Shoot a crop that excludes it (`$D shot out.png 0.5 X,Y,W,H`), or a whole screen downscaled to 150 px wide, which locates a dialog but can't be read. At 380 px a monospace key in a modal is partly legible. To find a copy button, shoot only the field's far-right edge.
 - **Move it by clipboard, unseen:** click the app's copy button, then `umask 077; pbpaste > <scratch>/x.secret`, and paste it onward with `pbcopy < file` + `$D key v command`. Clear the clipboard (`printf x | pbcopy`) and delete the file once it's stored.
 - **Check a pasted field without reading it:** shoot just that field and run `$D ink field.png`; a span near zero means empty. `ink` counts dark pixels, so on a dark-mode field it reads the background: check the field's mode first.
 - If a secret did reach a screenshot, tell the user plainly and recommend rotating it.
