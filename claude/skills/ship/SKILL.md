@@ -109,6 +109,21 @@ Invoke the **`polish-loop`** skill (audit → fix → critique-loop until clean)
 
 **Behaviour check, for any change in behaviour, backend included.** A green suite alone proves little here. Write down the result you expect to observe, run the real app (the `run` skill), and record PASS, FAIL, or COULDN'T-VERIFY next to it in STATE.md. FAIL goes back to Step 2; COULDN'T-VERIFY is reported as such in the PR.
 
+**Extremes sweep, for any change that renders, stores or computes a value that comes from data.** A name, a title, a list, a count, a date, an optional field: anything a real user or the database supplies rather than the code. The happy path tests one ordinary value; the bugs live at the extremes.
+
+1. **Map the extremes.** Give an `Explore` subagent the diff and have it return a table: one row per data-driven value the diff touches, the surfaces that show or use it (component, endpoint, job), and the extremes that apply from this list:
+   - **Text**: empty, one or two characters, the longest real value, one long word with no space to break at (60 characters), accents and non-Latin script, the longest translation of every string around it.
+   - **Collections**: zero, one, exactly a page, one past a page, hundreds.
+   - **Numbers and dates**: zero, negative, very large, today, far past, a timezone or DST boundary.
+   - **Optional fields**: null or missing, as the API actually sends it.
+   - **Layout**: the narrowest width the surface renders at, dark mode, and any neighbour that changes its width (a sidebar collapsing, a panel opening).
+   - **State**: the value changing mid-action (a selection that moves while a request is in flight).
+2. **Probe in parallel.** Spawn one subagent per surface in the table, in one message. Each writes a test or story per extreme that asserts the visible result (fits its container, wraps, truncates with the full value reachable, shows an empty state, rejects, paginates), reads its own surface's code, and reports which extremes it expects to fail and why. Probes write files only; they run nothing.
+3. **Run once, then fix.** Run every probe's tests together in one scoped run, so the machine carries one suite at a time. Fix each failure on the branch, and prove each fix by inversion: undo it, watch its test go red, put it back.
+4. **Look at it.** For UI, the screenshots below include the worst extreme of each surface that changed, captured in the real app where the data can be shaped (a route that rewrites an API answer is enough).
+
+Done when every row in the table is either covered by a passing test that failed before its fix, or marked unreachable with the constraint that makes it so (a column limit, a validation, an enum). Record the table in STATE.md; its summary goes in the PR's Testing section.
+
 **Done-when check.** Give a fresh subagent the final diff and the plan's "done when" line. It names each clause the diff leaves unmet. Any unmet clause is a stop.
 
 Decide whether this is frontend work: `--ui` forces yes, `--no-ui` forces no; otherwise auto-detect, does the diff touch components/pages/styles/templates (`.tsx`, `.jsx`, `.vue`, `.svelte`, `.css`, view templates, Storybook)? If no UI, skip to Step 6.
@@ -147,7 +162,7 @@ Unless `--no-pr`:
    - **Door**: one-way or two-way, judged by `~/.claude/one-way-doors.md`.
    - **Blast radius**: what breaks, and for whom, if this is wrong.
    - **Review**: one line: findings applied / how many vetted-and-dropped.
-   - **Testing**: what you ran and that it's green, plus the Step 5 behaviour check result.
+   - **Testing**: what you ran and that it's green, the Step 5 behaviour check result, and the extremes the sweep covered, naming the ones that found a bug.
    - **Evidence**: before → after for the behaviour that changed, with the `pr-assets` screenshots embedded for UI work. Where nothing was captured, write "Not captured" and describe no results.
 5. **Gate (only with `--gated`):** show the drafted title + body and confirm before creating via `AskUserQuestion`. Without it, go straight to creating the PR.
 6. Create the PR: `gh pr create` against `--base` (or the default branch) with that body. **Never mention Claude or Anthropic** in the PR text. Then open it (`gh pr view --web`) and show the screenshots inline in the chat summary.
