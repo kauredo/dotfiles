@@ -3,6 +3,10 @@
 Skills copied from third-party repos, kept here so they stay symlinked and editable
 like everything else. Both sources are MIT; copyright notices below satisfy that.
 
+On 2026-12-14 `diagram-design`, `resolving-merge-conflicts` and `tdd` moved to
+`claude/skills-archive/` after six weeks without use. Their entries below still
+apply to the archived copies.
+
 ## mattpocock/skills: MIT, Copyright (c) 2026 Matt Pocock
 https://github.com/mattpocock/skills
 
