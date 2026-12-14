@@ -147,6 +147,7 @@ fi
 
 # ~/.agents/skills is the cross-tool user-scope skills path. Codex reads it on
 # every session, from the working directory up to the repo root and then here.
+# Antigravity (agy) reads it too, which `agy --print` listing these skills shows.
 # Created rather than probed for, because it is the one location we actively
 # want populated, not merely kept in step if it happens to exist.
 mkdir -p "$HOME/.agents/skills"
@@ -163,6 +164,19 @@ for tool_dir in "$HOME/.cursor" "$HOME/.gemini"; do
   for d in "$SRC/skills"/*/; do
     name="$(basename "$d")"
     link_soft "$SRC/skills/$name" "$tool_dir/skills/$name"
+  done
+done
+
+# Drop links to skills that left claude/skills (archived or deleted). Only
+# dangling links that pointed into this repo are removed.
+for dir in "$DST/skills" "$HOME/.agents/skills" "$HOME/.cursor/skills" \
+           "$HOME/.gemini/skills"; do
+  [ -d "$dir" ] || continue
+  for l in "$dir"/*; do
+    [ -L "$l" ] && [ ! -e "$l" ] || continue
+    case "$(readlink "$l")" in
+      "$SRC/skills/"*) /bin/rm "$l"; echo "pruned $l" ;;
+    esac
   done
 done
 
