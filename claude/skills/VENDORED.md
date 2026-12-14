@@ -142,7 +142,6 @@ scripts, JSON and HTML templates keep theirs, since some are runtime strings.
 
 | Skill | Source | Licence |
 |---|---|---|
-| hyperframes, hyperframes-animation, hyperframes-audio, hyperframes-cli, hyperframes-core, hyperframes-creative, hyperframes-keyframes, hyperframes-registry, hyperframes-studio, media-use, motion-graphics | https://github.com/heygen-com/hyperframes | Apache-2.0 |
 | brag | https://github.com/latent-spaces/brag | MIT |
 | svg-character-animation | https://github.com/calesthio/openmontage | MIT per its frontmatter; the repo is AGPL-3.0 |
 
@@ -150,16 +149,12 @@ scripts, JSON and HTML templates keep theirs, since some are runtime strings.
 `brag` has `disable-model-invocation: true` and a one-line description, since
 it only runs by name and its triggers collided with `hyperframes`.
 
-The hyperframes pack updates itself: its router runs `npx hyperframes skills
-update`, which writes real directories over the symlinks in `~/.claude/skills`.
-That happened on 2026-10-12 to nine of them (all but `-keyframes` and
-`-studio`), so they ran unedited upstream text. On 2026-10-15 those nine were
-copied back here from the newer install, em dashes replaced again, and
-relinked. After any future update, check `readlink ~/.claude/skills/hyperframes`
-and repeat that if it is a directory. Local description changes: `hyperframes`,
-`-animation`, `-audio`, `-registry`, `-studio` and `media-use` trimmed to about
-300 characters, and `hyperframes` defers short single-message pieces to
-`motion-graphics`.
+The HyperFrames pack (`hyperframes*`, `media-use`, `motion-graphics`, from
+https://github.com/heygen-com/hyperframes, Apache-2.0) is not kept here. It was
+vendored from 2026-10-09 to 2026-12-14, but its router runs `npx hyperframes
+skills update` by itself and `setup-mac.sh` runs it after linking, so every
+update wrote upstream folders over the edited copies. `npx hyperframes skills
+update` owns it now, upstream text and all.
 
 ## iOfficeAI/OfficeCLI: install script, not a repo copy
 https://github.com/iOfficeAI/OfficeCLI
