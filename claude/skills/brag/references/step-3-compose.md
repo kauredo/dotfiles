@@ -60,7 +60,7 @@ Scene summary:
 - Music: [filename, or none only if disabled, missing, or intentionally silent]
 - Music treatment: [volume posture, fade-in/out intent, beat/swell notes; e.g. fade under final logo]
 - Music cue guidance: [cue source, bundled preset path, or "detect at composition via analyze_music_cues.py / hyperframes beats", plus concise optional timing hints; or unavailable]
-- Audio-reactive treatment: [none / subtle / expressive; what visual qualities may respond to RMS/frequency energy]
+- Audio-reactive treatment: [none / subtle / expressive; what visual qualities may respond to the beat]
 - Audio-coupled moments:
   - [scene/moment], [typing / beat reveal / counter / card sequence / simulated interaction / final logo]
   - [scene/moment], [intent]
@@ -70,7 +70,12 @@ Scene summary:
 - Audio files: copy the chosen music and any Hyperframes-selected SFX into `brag-output/composition/assets/`
 
 ## Hyperframes Instructions
-Load the composition-building Hyperframes domain skills, `hyperframes-core` (composition contract + `data-*` timing), `hyperframes-animation` (motion), `hyperframes-creative` (design spec, beats, audio-reactive), `hyperframes-keyframes` (seek-safe keyframes), and `hyperframes-cli` (lint/check/render). /brag is its own workflow: do not enter the `hyperframes` entry-point intent interview and do not route into its generic promo / launch-video workflow. Prefer native Hyperframes conventions over anything in `/brag`.
+Load these, the single list for every Hyperframes step in /brag:
+
+- `hyperframes` for the composition contract (`class="clip"`, `data-*` timing), plus its references: `format.md` (scenes, media, lint), `motion.md` (eases, punch-ins, zooms, Ken Burns), `spec.md` (the design spec) and `sound.md` (music as the clock).
+- `hyperframes-cli` for `check`, `beats` and render.
+
+/brag is its own workflow: go from the brief straight to building, skipping the `hyperframes` intake and its launch-video route. Prefer native Hyperframes conventions over anything in `/brag`.
 
 Requirements:
 - Show at least one real UI, copy, or visual element from the source project.
@@ -82,7 +87,7 @@ Requirements:
 - Major reveals may move toward nearby strong cues within about 0.15s. Smaller entrances may align to nearby beat points within about 0.10s. Use only 1-3 strong cue locks in a 15-25s video unless the edit clearly benefits from more.
 - Use SFX to support motion and interaction: card sounds for card-like reveals, short announcement cues for major payoffs, key/click sounds for text or user actions, and restraint when the edit is already busy.
 - Honor planned music treatment such as fade-outs, ducking, beat-aligned reveals, or letting a final SFX ring over the music, using the best Hyperframes-supported implementation.
-- When music is present and the treatment is not `none`, consider Hyperframes audio-reactive workflow: extract audio data and use RMS/frequency bands for subtle, brand-specific motion. Good targets are glow, depth, background warmth, card presence, title emphasis, or other existing visual elements. Avoid waveform/equalizer visuals, musical-note graphics, generic particle systems, strobing, or heavy pulsing.
+- When music is present and the treatment is not `none`, use the music's beat grid (see "Audio-reactive visuals" in audio.md) for subtle, brand-specific motion. Good targets are glow, depth, background warmth, card presence, title emphasis, or other existing visual elements. Avoid waveform/equalizer visuals, musical-note graphics, generic particle systems, strobing, or heavy pulsing.
 - Use local assets for audio and any required runtime/media dependencies when possible.
 - Run `hyperframes check` before render, it is brag's single gate.
 ```
@@ -139,13 +144,11 @@ Scene durations must flex to match the generated audio, check the WAV duration a
 
 ---
 
-## Audio-reactive extraction (when music is present)
+## Beat sync (when music is present)
 
-When music is present and the treatment is not `none`, the composition can react to per-frame audio data. **Delegate the extraction to the Hyperframes audio-reactive workflow**, `/brag` does not ship an extraction script and must not hardcode a path to one.
+When music is present and the treatment is not `none`, wire at least one visual element to the music's beat grid, as [audio.md](audio.md) "Audio-reactive visuals" describes.
 
-In the composition step, follow the audio-reactive guidance owned by the `hyperframes-creative` skill (let that skill locate its own files). It owns the data format, the extraction helper (which ships with that skill, not with `/brag`, so don't hardcode a path to it), and the per-frame sampling pattern. Ask Hyperframes to extract the audio data and wire at least one visual element to it.
-
-If extraction is unavailable (no helper, or ffmpeg missing), note it in the brief and skip audio-reactive, do not block the render.
+If `npx hyperframes beats` fails (ffmpeg missing, or a track with no steady beat), note it in the brief and render without the beat treatment.
 
 ---
 
@@ -184,7 +187,7 @@ If SFX are enabled, also pass `skills/brag/assets/sfx/sfx-analysis.md` as select
 
 After `brag-output/brag-plan.md`, `brag-output/composition-brief.md`, and selected audio assets exist:
 
-1. Load the Hyperframes domain skills (`hyperframes-core`, `hyperframes-animation`, `hyperframes-creative`, `hyperframes-keyframes`, `hyperframes-cli`) to create or update `brag-output/composition/`. /brag is its own workflow, do not enter the `hyperframes` entry-point intent interview or route into its generic promo / launch-video workflow.
+1. Load the skills under "Hyperframes Instructions" above to create or update `brag-output/composition/`.
 2. Pass Hyperframes the composition brief, the brag plan, and the source files it should reference.
 3. Let Hyperframes choose the implementation details.
 4. Run Hyperframes check (the single gate before render).
@@ -202,7 +205,7 @@ Before moving to delivery, verify:
 - [ ] The brief clearly identifies the exact product moments to show.
 - [ ] The composition uses the current Hyperframes workflow, not a hardcoded `/brag` template.
 - [ ] Music file is copied into `<output-dir>/composition/assets/music/`.
-- [ ] At least one visual element subtly reacts to the music (audio-reactive treatment present), or extraction failure is documented.
+- [ ] At least one visual element subtly reacts to the music (audio-reactive treatment present), or the brief records why `beats` failed.
 - [ ] At least 1 major tween is beat-locked to a strong cue (a `strongCue`, or the highest-`strength` beat from `hyperframes beats`) within ±0.15s, marked `// beat-locked` (or natural timing was chosen for readability).
 - [ ] Sequential events (cards, stats, list items) snap to consecutive `beats[]` timestamps (±0.10s), marked `// beat-grid` (or natural timing was chosen for readability).
 - [ ] The composition shows at least one real UI, copy, or visual element from the project.

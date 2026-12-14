@@ -188,7 +188,7 @@ For each scene, note the intended audio role and likely audio-coupled opportunit
 
 Format: `Audio-coupled idea: type the hook with subtle key ticks if Hyperframes uses a typing animation.`
 
-For audio-reactive visuals, say what should respond and how restrained it should be. Example: `Audio-reactive treatment: subtle; use music RMS/bass to make the hero glow and product card presence breathe, not to add waveform bars.`
+For audio-reactive visuals, say what should respond and how restrained it should be. Example: `Audio-reactive treatment: subtle; the hero glow and product card presence breathe on the beat, with no waveform bars.`
 
 Do not require exact SFX filenames in `brag-plan.md` unless the user explicitly requested a specific sound or the mapping is unavoidable. Prefer moment types and intent.
 

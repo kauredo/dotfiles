@@ -106,8 +106,7 @@ When music is selected, include a compact `Music cue guidance` section: read the
 
 ## Step 3: Hand off to Hyperframes
 
-**Read:** The Hyperframes domain skills, `hyperframes-core`, `hyperframes-animation`, `hyperframes-creative`, `hyperframes-keyframes`, `hyperframes-cli`. /brag is its own workflow: do not enter the `hyperframes` entry-point intent interview or route into its generic promo / launch-video workflow.
-**Read:** [references/step-3-compose.md](references/step-3-compose.md)
+**Read:** [references/step-3-compose.md](references/step-3-compose.md), which names the Hyperframes skills and references to load.
 **Read:** [references/audio.md](references/audio.md)
 
 Write the composition brief and use Hyperframes to create the video implementation in `<output-dir>/composition/`.

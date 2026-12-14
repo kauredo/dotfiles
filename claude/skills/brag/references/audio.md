@@ -8,26 +8,24 @@ Bias toward a smooth, professional result: one tasteful music bed plus a small n
 
 ## Audio-reactive visuals
 
-When music is present, prefer a subtle audio-reactive treatment unless the tone asks for stillness or deadpan restraint. This does not mean beat detection. It means Hyperframes can pre-extract per-frame audio data and use RMS/frequency-band energy to modulate existing visual elements.
+When music is present, prefer a subtle audio-reactive treatment unless the tone asks for stillness or deadpan restraint. The signal is the music's beat grid: `npx hyperframes beats` decodes the track marked `data-timeline-role="music"` and writes its beat times to `beats/<track>.json` (`hyperframes-cli` `references/beats.md`). Existing visual elements swell and settle on those times. Hyperframes ships no per-frame energy extraction.
 
 Good uses:
-- Hero glow or sky warmth breathes slightly with RMS
-- Product card, phone, or metric panel gains subtle presence on bass
-- Title, quote, or logo gets a soft treble glow on stronger musical moments
+- Hero glow or sky warmth breathes on each beat
+- Product card, phone, or metric panel gains subtle presence on downbeats
+- Title, quote, or logo gets a soft glow on the strong beats around a payoff
 - Background depth, vignette, or light layer gently swells with the bed
 
 Avoid:
 - Waveform displays, equalizer bars, musical notes, or generic visualizer graphics
 - Strobing, heavy pulsing, or text scaling that hurts readability
 - Treating audio-reactivity as a substitute for good scene timing
-- Claiming exact beat/BPM sync unless a real beat detector is available
+- Claiming beat sync when `beats` failed for the track
 
 Suggested plan notation:
 ```
-Audio-reactive treatment: subtle; use music RMS/bass to make the hero glow and product card presence breathe. No waveform/equalizer visuals.
+Audio-reactive treatment: subtle; the hero glow and product card presence breathe on the beat. No waveform/equalizer visuals.
 ```
-
-Hyperframes implementation note: follow the audio-reactive guidance owned by the `hyperframes-creative` skill (let that skill locate its own files), to extract per-frame audio data and sample it synchronously inside the composition timeline. The extraction helper ships with that skill, `/brag` does not provide it, so don't hardcode a path to it.
 
 ---
 
