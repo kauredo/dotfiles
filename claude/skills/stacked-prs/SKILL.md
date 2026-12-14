@@ -113,31 +113,44 @@ here: `-A` stages untracked files indiscriminately, which is exactly the
 `git add -A` this user's rules prohibit. Stage by name, commit, then `gh stack
 add <branch>` with no flags.
 
-### 3. Verify every layer, not just the top
+### 3. Verify: full suite on the top, light checks below
 
 **After splitting an existing branch, the top layer must show an empty diff
 against the original:** `git diff <original> <top-branch>` prints nothing. Any
 output is a hunk that fell between layers or got added along the way. Fix it
 before submitting, then delete the reference copy.
 
-**Each branch must be green on its own.** A reviewer merging PR 3 gets 1, 2 and
-3 together, but CI runs on each branch separately, and a layer that only passes
-because of a fix in the layer above is a broken commit in the history.
+**The full suite runs once, on the top branch.** The top holds every layer, so
+one green full run there covers the stack. Running it on every layer multiplies
+the cost by the stack's height and, on a laptop, makes the machine unusable.
 
-**Run budget.** Spend full runs where they find things:
+**Each lower layer stays green on what it touches.** A layer that only compiles
+because of a fix in the layer above is a broken commit in the history, and the
+typecheck is what catches it cheaply.
 
-- **Inside a layer:** run the affected test files and the typecheck.
-- **Closing a layer:** run the full checks once, before the next `gh stack add`.
-  A layer that cannot be green alone belongs merged into its parent.
-- **After a cascade** (`gh stack rebase`): run the full checks on the changed
-  layer and the top branch. Typecheck the layers between only when the rebase
-  hit conflicts.
-- **Before `gh stack submit`, sweep:** full checks on every layer, bottom to
-  top. The sweep is what makes the cascade shortcut safe; a middle layer that
-  broke in a rebase is fixed on its own branch here.
+**Run budget:**
 
-Wrap anything that can hang in `timeout` (`timeout 900 npm test`) and report a
-timed-out command with where it stopped.
+- **Inside a layer:** the typecheck plus the test files the layer touches.
+- **Closing a layer:** the same, before the next `gh stack add`. A layer that
+  cannot pass its own tests alone belongs merged into its parent.
+- **After a cascade** (`gh stack rebase`): typecheck every layer; rerun a
+  layer's touched tests only where the rebase hit conflicts.
+- **Before `gh stack submit`:** typecheck every layer bottom to top, then the
+  full suite once on the top branch. A failure found on the top is fixed on the
+  layer that owns it (step 6), then the top runs again.
+- **CI:** where the repo's CI runs on every PR of a stack, the result that
+  gates the merge is the top PR's. A red lower PR whose failure the top run does
+  not show is a layer-isolation bug: fix it on that layer.
+
+One command at a time. Suites, builds and typechecks run sequentially, never in
+parallel with each other or with another builder's suite. Wrap anything that
+can hang in `timeout` (`timeout 900 npm test`) and report a timed-out command
+with where it stopped.
+
+**Review once, on the whole stack.** The full multi-agent review reads the top
+branch's diff against the trunk (`git diff <trunk>...<top-branch>`), one pass
+for the stack. Each finding is fixed on the layer that owns the code, then
+cascaded (step 6).
 
 The same holds for prose. A layer's changelog entry, docs and any measured
 number (bundle size, query count, benchmark) describe that layer alone, so
