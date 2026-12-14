@@ -73,7 +73,7 @@ Run every shell command as a program with plain arguments, so the permission che
 
 - Longer than one command: write a script file and run the file.
 - Pipes, filters and redirects go outside any wrapper, on its output.
-- Copy with `/bin/cp -f`. Plain `cp` is aliased to ask before overwriting, and a command waiting on that answer hangs with no error.
+- Copy, move and delete with `/bin/cp -f`, `/bin/mv` and `/bin/rm`. oh-my-zsh's `common-aliases` turns plain `cp`, `mv` and `rm` into `-i`, which asks first. With no answer coming, `cp` can hang, and `rm` skips the delete but still exits 0, so the next command in a chain runs as if the file were gone. Script files and `find -exec` run the plain binaries; the aliases only bite one-liners.
 - Every subagent brief that involves shell commands carries this rule.
 
 ### 7. Fable-Tier Security Phrasing

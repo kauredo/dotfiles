@@ -3,7 +3,7 @@
 A Claude Code hook rewrites Bash commands to their token-optimized `rtk`
 equivalents, so `git status` runs as `rtk git status`. Write commands normally.
 
-## What the hook still misses (verified on rtk 0.49.0)
+## What the hook still misses (verified on rtk 1.3.0)
 
 It splits on `&&` and `;`, and since 0.49 it rewrites the producer in a
 pipeline, so `grep -rn foo . | head -30` becomes `rtk grep -rn foo . | head -30`.
