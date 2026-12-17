@@ -9,6 +9,7 @@ Personal projects, tasks, or life organization: check my Obsidian vault at `~/No
 ## Stack Preferences
 
 - **Mailer (personal projects):** AhaSend, free tier, REST API at `api.ahasend.com/v2`. Use this by default when adding email to any personal project.
+- **Checks (personal projects, on this laptop):** when I work on a project under `~/code/personal/` from this computer, including its worktrees anywhere (`~/.t3/worktrees/…` too), its checks run here or not at all. Never push in order to get a CI run, and never wait on a hosted runner (Ubicloud or any other) as a merge gate. The local gate passing is what green means. Leave the repos' workflow files alone: the hosted CI stays for my OpenClaw work, which runs elsewhere. If a repo's own docs say to wait for CI, this rule wins when working from here.
 
 ### Design stack (when building UI / pages / sites)
 
