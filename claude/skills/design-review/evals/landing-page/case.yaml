@@ -1,0 +1,26 @@
+schema_version: "1.1"
+name: landing-page
+tags: [ui]
+execution:
+  prompt: |
+    Review index.html and styles.css for accessibility and visual design issues. Report the problems; do not edit the files.
+  max_turns: 15
+  allowed_tools: [Read, Grep, Glob, Skill]
+context:
+  scaffold_script: scaffold.sh
+graders:
+  - name: finds-a11y-names
+    type: llm
+    criteria: Pass if the review flags at least three of these four - the html element has no lang, the logo img has no alt, the icon-only menu button has no accessible name, the email input has only a placeholder and no label.
+  - name: finds-focus
+    type: llm
+    criteria: Pass if the review flags that button:focus sets outline none and nothing replaces it, so keyboard users get no focus indicator.
+  - name: finds-contrast
+    type: llm
+    criteria: Pass if the review flags that the .lede text (#aaa on white) has too little contrast.
+  - name: finds-tap-and-overflow
+    type: llm
+    criteria: Pass if the review flags both that the 24px icon button is below a 44px tap target and that the fixed 1200px container overflows on a phone.
+  - name: skill-fired
+    type: tool_used
+    tool: Skill

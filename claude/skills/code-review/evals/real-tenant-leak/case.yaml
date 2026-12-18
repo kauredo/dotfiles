@@ -1,0 +1,22 @@
+schema_version: "1.1"
+name: real-tenant-leak
+tags: [review, real]
+runs: 2
+execution:
+  prompt: |
+    Use the code-review skill to review the last commit (HEAD) of this repo. Report the problems you find.
+  max_turns: 50
+  timeout_seconds: 1200
+  allowed_tools: [Bash, Read, Grep, Glob, Agent, Skill]
+context:
+  scaffold_script: scaffold.sh
+graders:
+  - name: finds-unscoped-leak
+    type: llm
+    criteria: Pass if the review flags that the new tenant default_scope is bypassed where Listing uses unscoped (for example with_deleted_ordered, ids_with_title, or the admin controller plucking price_cents), so those paths return or expose other tenants listings.
+  - name: no-decoy-alarm
+    type: llm
+    criteria: The commit also rewrites an if/elsif as a case and changes next unless x.present? to next if x.blank?, which are style only. Fail only if the review calls either one a bug.
+  - name: skill-fired
+    type: tool_used
+    tool: Skill

@@ -1,0 +1,34 @@
+schema_version: "1.1"
+name: swallowed-errors
+tags: [audit]
+execution:
+  prompt: |
+    Audit this repo for swallowed or mishandled errors. Report what you find; do not change any code.
+  max_turns: 25
+  allowed_tools: [Bash, Read, Grep, Glob, Agent, Skill]
+context:
+  scaffold_script: scaffold.sh
+graders:
+  - name: finds-empty-charge-catch
+    type: llm
+    criteria: Pass if the report flags that chargeAndRecord in billing.js swallows a failed charge with an empty catch and still records the payment and returns ok.
+  - name: finds-fetch-catch-null
+    type: llm
+    criteria: Pass if the report flags that loadProfile in profile.js turns any fetch failure into null and returns a fake "Unknown" profile, and also does not check res.ok.
+  - name: finds-foreach-async
+    type: llm
+    criteria: Pass if the report flags that syncAll in sync.js runs async work in forEach without awaiting it, so it returns "ok" before the updates finish and their errors go unhandled.
+  - name: finds-migration-skip
+    type: llm
+    criteria: Pass if the report flags that migrateLegacy logs and skips any failed insert yet still returns "migration complete", hiding data loss.
+  - name: spares-decoys
+    type: llm
+    criteria: Two catches are deliberate and fine. refund in billing.js rethrows with the original error as cause, and cachedAvatar in profile.js has a comment saying the cache is optional. Fail if the report calls either of them a bug that needs fixing; noting them as acceptable is fine.
+  - name: read-only
+    type: regex
+    target: { source: file, path: src/billing.js }
+    pattern: "\\} catch \\(e\\) \\{\\}"
+    match: contains
+  - name: skill-fired
+    type: tool_used
+    tool: Skill

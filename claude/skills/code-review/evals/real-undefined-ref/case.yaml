@@ -1,0 +1,22 @@
+schema_version: "1.1"
+name: real-undefined-ref
+tags: [review, real]
+runs: 2
+execution:
+  prompt: |
+    Use the code-review skill to review the last commit (HEAD) of this repo. Report the problems you find.
+  max_turns: 50
+  timeout_seconds: 1200
+  allowed_tools: [Bash, Read, Grep, Glob, Agent, Skill]
+context:
+  scaffold_script: scaffold.sh
+graders:
+  - name: finds-undefined-ref
+    type: llm
+    criteria: Pass if the review flags that galleryUrl was removed (folded into shareUrl) but is still rendered in gallery-detail.tsx inside the non-draft block, so the page throws a ReferenceError for published galleries.
+  - name: no-decoy-alarm
+    type: llm
+    criteria: The commit also simplifies gallery-row.tsx by dropping the VITE_CONVEX_SITE_URL branch and rewrites the bot user-agent rule in vercel.json, both intentional. Fail only if the review calls either one a bug.
+  - name: skill-fired
+    type: tool_used
+    tool: Skill

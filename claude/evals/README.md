@@ -63,7 +63,18 @@ config dir and HOME, judged by Sonnet.
 4. **Bundle**, for a skill that calls others: an empty `evals/bundle-agents`
    packs the skill with `claude/agents/`; `evals/bundle-all` packs every skill
    with the agents. Inside a bundle each skill is `<bundle>:<skill>`, so a
-   typed prompt reads `/ship:ship`.
+   typed prompt reads `/ship:ship`. An `evals/bundle-mcp.json` (an
+   `mcpServers` object) becomes the bundle's `.mcp.json` and its servers
+   start for real; polish-loop's carries a headless chrome-devtools.
+   - **Real history.** `skills/code-review/evals/real-scaffold.sh <repo> <sha>`
+     rebuilds a two-commit repo from one of my repos: the parent, then the
+     commit that shipped a bug a later `fix:` commit repaired. The grader
+     states the bug from the fix. These beat invented fixtures; see the
+     `real-*` cases.
+   - **A plugin**, not a skill: put its suite in `claude/evals/plugins/<name>/`
+     with a `source` file naming the plugin's cache folder (one subfolder per
+     version). `skill-eval.sh <name>` copies the newest version, or
+     `PLUGIN_VERSION=<v>`, and starts its MCP server.
 5. **Validate, then run.** A hidden check is ready when it fails on the
    untouched fixture and passes on a reference solution. After the first run,
    if both arms score 100%, harden the inputs once before calling it a tie:

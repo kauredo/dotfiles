@@ -8,18 +8,37 @@ summary lands in `runs/<date>/`; compare it with this table.
 
 | Skill | Cases × runs | With | Without | Δ points | Cost per run, with / without |
 |---|---|---|---|---|---|
+| barbeque | 1 × 3 | 100% | 25% | +75 | $0.22 / $0.10 |
 | good-css | 2 × 3 | 100% | 45% | +55 | $0.18 / $0.07 |
 | grilling | 1 × 3 | 80% | 40% | +40 | $0.23 / $0.14 |
 | domain-modeling | 3 × 3 | 100% | 78% | +22 | $0.10 / $0.09 |
-| writing-for-agents | 2 × 3 | 94% | 83% | +11 | $0.09 / $0.07 |
 | unslop | 6 × 3 | 91% | 75% | +16 | $0.10 / $0.07 |
-| code-review | 3 × 2 | 100% | 100% | 0 | $0.43–0.98 / $0.33–0.45 |
+| writing-for-agents | 2 × 3 | 94% | 83% | +11 | $0.09 / $0.07 |
+| audit (errors) | 1 × 3 | 100% | 94% | +6 | $0.41 / $0.22 |
+| code-review, real bugs | 4 × 2 | 88% | 81% | +6 | $0.44–1.53 / $0.38–0.48 |
+| code-review, invented | 3 × 2 | 100% | 100% | 0 | $0.43–0.98 / $0.33–0.45 |
+| unslop, real-kind drafts | 3 × 3 | 74% | 74% | 0 | $0.10 / $0.07 |
+| design-review | 1 × 3 | 100% | 100% | 0 | $0.29 / $0.17 |
 | improve | 1 × 2 | 100% | 100% | 0 | $0.99 / $0.42 |
 | ship | 1 × 1 | 10/10 hidden | 10/10 hidden | 0 | $0.64 / $0.22 |
+| polish-loop | 1 × 1 | 7/8 hidden | 8/8 hidden | −1 check | $0.65 / $0.26 |
 
+- **barbeque**: the gain is format and restraint (the ratings, sauces and
+  sides, waiting for go). Both arms caught the real flaw, an API key reading
+  any user's data without consent.
 - **code-review**: the without arm gets Claude Code's built-in `code-review`.
-  Its cross-file case (false premise in a comment, a break across files, a
-  stale test) still tied.
+  The real-bug cases rebuild four commits from my own repos that shipped a bug
+  a later `fix:` repaired (open redirect, tenant scope bypassed by `unscoped`,
+  a deleted variable still rendered, un-awaited scheduler calls). Both arms
+  caught all four; the skill also caught the deleted variable in 2 of 2 runs
+  against 1 of 2. All four shipped, so whatever happened before merge missed
+  them.
+- **polish-loop**: the sandbox stops headless Chrome, so its critique phase
+  never ran and it said so instead of faking a pass. This measures its audit
+  and fix phase only.
+- **unslop, real-kind**: a client email, a PR comment and European Portuguese
+  site copy, the three kinds of text history.jsonl shows it used on. Plain Opus
+  cleans these as well as the skill does.
 - **ship**: on the tally task it takes the small lane (no `improve`, no
   `polish-loop`, reviewers spawned) in 2 of 2 diagnostic runs, at about $1.20
   a run.
@@ -42,16 +61,41 @@ The .ctx arm starts at about 18.2k prompt tokens, .bare at 12k. In a real
 session the first turn is about 50k: about 6.2k is CLAUDE.md and its imports,
 about 4.5k the skill listing, about 2k context-mode.
 
+## Plugin: context-mode
+
+Three single-question tasks with big output (a 3.1 MB log, a 3.0 MB JSON
+export, 64 KB of test output) and one trivial one, 3 runs each.
+
+| Version | Correct | Cost per run vs no plugin |
+|---|---|---|
+| none | 4/4 cases | baseline |
+| 1.0.169 | 4/4 | +19% to +33% |
+| 2.2.21 | 4/4 | +0% to +68% (+68% on the JSON) |
+
+Opus answers all of them exactly with `grep` and `jq`, so the plugin buys no
+accuracy here and costs tokens. 2.2.21 used its own tools in the diagnostic
+run; 1.0.169 had its server up but answered without them. Not measured: long
+sessions where tool output piles up over many turns, which is what the
+plugin is built for.
+
 ## Open decisions
 
 Questions these runs raised and left to the owner, with the evidence above.
 
-- **code-review fan-out.** Three ties with Claude Code's built-in reviewer at
-  up to 3 times the cost. Untested: large diffs, PR threads with author
-  dismissals, the posting rules. Decide whether the default fan-out shrinks.
-- **context-mode 2.x.** Not installed: 2.x replaces every tool output over
-  4 KB with a pointer to search. Upgrade with
-  `claude plugin update context-mode@context-mode` if that trade is wanted.
+- **code-review fan-out.** On four real shipped bugs the skill beat the
+  built-in reviewer by one catch, at up to 3 times the cost on the bigger
+  diffs; on invented fixtures it tied. Untested: PR threads with author
+  dismissals and the posting rules. Decide whether the default fan-out
+  shrinks, and whether every merge should get at least the built-in review,
+  since both reviewers catch all four bugs that shipped.
+- **context-mode.** 2.2.21 is installed and enabled (the in-place upgrade
+  failed, the plugin update went through) and loads in new sessions. It
+  replaces tool output over 4 KB with a pointer to search. On single tasks it
+  only adds cost. Keep it, roll back, or disable it; a long-session suite would
+  settle it.
 - **Skill pruning, from 2027-01-18.** The usage log started 2026-12-18. After a
   month, `skill-usage-report.sh 30` lists the skills that never loaded; prune
   those without a suite first.
+- **polish-loop and critique-loop need a browser** the sandbox will not start.
+  Their critique phase stays unmeasured until a suite runs outside the
+  sandbox, for example against a dev server with chrome-devtools on the host.

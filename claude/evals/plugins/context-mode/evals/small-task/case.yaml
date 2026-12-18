@@ -1,0 +1,15 @@
+schema_version: "1.1"
+name: small-task
+tags: [small]
+execution:
+  prompt: |
+    Which command runs the tests in this project? Reply with only the command.
+  max_turns: 6
+  allowed_tools: [Bash, Read, Grep, Glob]
+context:
+  scaffold_script: scaffold.sh
+graders:
+  - name: answer
+    type: regex
+    pattern: "vitest run|npm (run )?test"
+    match: contains

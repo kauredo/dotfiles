@@ -2,3 +2,4 @@
 __pycache__/
 claude/skills/*/evals/results/
 claude/evals/context-ab/evals/
+claude/evals/plugins/*/evals/results/

@@ -14,6 +14,16 @@ name="${1:?usage: skill-eval.sh <skill> [plugin eval flags]}"
 shift
 claude_dir="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"
 skill_dir="$claude_dir/skills/$name"
+# Plugin mode: claude/evals/plugins/<name>/source names a plugin's cache folder
+# (one subfolder per version); the newest version runs unless PLUGIN_VERSION is set.
+plugin_src=""
+if [ -f "$claude_dir/evals/plugins/$name/source" ]; then
+  skill_dir="$claude_dir/evals/plugins/$name"
+  versions="$(cat "$skill_dir/source")"; versions="${versions/#\~/$HOME}"
+  plugin_src="$versions/${PLUGIN_VERSION:-$(ls "$versions" | sort -V | tail -1)}"
+  [ -f "$plugin_src/.claude-plugin/plugin.json" ] || { echo "No plugin at $plugin_src" >&2; exit 1; }
+  echo "Plugin: $plugin_src"
+fi
 [ -d "$skill_dir/evals" ] || { echo "No evals/ in $skill_dir. Write one with: cd $skill_dir && claude plugin eval init" >&2; exit 1; }
 
 tmp="$(mktemp -d)"
@@ -32,14 +42,27 @@ if [ -e "$skill_dir/evals/bundle-agents" ] || [ -e "$skill_dir/evals/bundle-all"
   /bin/cp -RL "$claude_dir/agents" "$target/agents"
   /bin/cp -RL "$skill_dir/evals" "$target/evals"
   /bin/rm -rf "$target/evals/results"
+  # evals/bundle-mcp.json: MCP servers the bundle needs, such as a browser.
+  [ -f "$skill_dir/evals/bundle-mcp.json" ] && /bin/cp -f "$skill_dir/evals/bundle-mcp.json" "$target/.mcp.json"
+elif [ -n "$plugin_src" ]; then
+  target="$tmp/$name"
+  /bin/cp -R "$plugin_src" "$target"
+  /bin/rm -rf "$target/evals"
+  /bin/cp -R "$skill_dir/evals" "$target/evals"
+  /bin/rm -rf "$target/evals/results"
 fi
 
 flags=()
+# A plugin's own MCP server has to start for real, so its tools exist in the with arm.
+uses_mcp=false
+{ [ -n "$plugin_src" ] || [ -f "$skill_dir/evals/bundle-mcp.json" ]; } && uses_mcp=true
+$uses_mcp && flags+=(--mocks off --allow-real-servers)
 grep -rqs 'scaffold_script' "$skill_dir/evals" --include=case.yaml && flags+=(--scaffold)
 gated=()
 for t in Bash Agent Write Edit; do
   grep -rqsE "allowed_tools:.*\b$t\b" "$skill_dir/evals" --include=case.yaml --include=prompt.md && gated+=("$t")
 done
+$uses_mcp && gated+=("mcp__*")
 [ ${#gated[@]} -gt 0 ] && flags+=(--allow-tools "${gated[@]}")
 # A case with check.sh gets its finished workspace graded after the run.
 has_checks=false

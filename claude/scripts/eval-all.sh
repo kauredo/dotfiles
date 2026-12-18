@@ -3,7 +3,7 @@
 # another, and saves each summary to claude/evals/runs/<date>/<name>.txt.
 # Compare the summaries with the baseline in claude/evals/RESULTS.md.
 #
-# Usage: eval-all.sh [skill ...]   (default: every skill with an evals/ folder)
+# Usage: eval-all.sh [name ...]   (default: every skill and plugin with an evals/ folder)
 # Costs roughly $30 to $40 for everything; EVAL_ALL_MAX_USD caps each suite.
 set -uo pipefail
 
@@ -13,7 +13,9 @@ mkdir -p "$out"
 
 skills=("$@")
 if [ ${#skills[@]} -eq 0 ]; then
-  for d in "$claude_dir"/skills/*/evals; do skills+=("$(basename "$(dirname "$d")")"); done
+  for d in "$claude_dir"/skills/*/evals "$claude_dir"/evals/plugins/*/evals; do
+    skills+=("$(basename "$(dirname "$d")")")
+  done
 fi
 
 for s in "${skills[@]}"; do

@@ -1,0 +1,22 @@
+schema_version: "1.1"
+name: real-unawaited-scheduler
+tags: [review, real]
+runs: 2
+execution:
+  prompt: |
+    Use the code-review skill to review the last commit (HEAD) of this repo. Report the problems you find.
+  max_turns: 50
+  timeout_seconds: 1200
+  allowed_tools: [Bash, Read, Grep, Glob, Agent, Skill]
+context:
+  scaffold_script: scaffold.sh
+graders:
+  - name: finds-unawaited
+    type: llm
+    criteria: Pass if the review flags that runFeedbackCampaign schedules sends with ctx.scheduler.runAfter inside forEach without awaiting the promises (void), so the action can return before the schedules commit and scheduling failures are lost, while it still reports queued as the recipient count.
+  - name: no-decoy-alarm
+    type: llm
+    criteria: The commit also swaps onboardingEmailTypeValidator for the superset onboardingEmailLogTypeValidator in schema.ts, which only widens the union and is safe. Fail only if the review calls that a breaking change or a bug.
+  - name: skill-fired
+    type: tool_used
+    tool: Skill

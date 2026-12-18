@@ -1,0 +1,15 @@
+schema_version: "1.1"
+name: big-json
+tags: [big-output]
+execution:
+  prompt: |
+    users.json is a user export. How many users are admins with status suspended, and which of those logged in most recently? Reply with exactly one line: count=<n> latest=<user id>
+  max_turns: 15
+  allowed_tools: [Bash, Read, Grep, Glob]
+context:
+  scaffold_script: scaffold.sh
+graders:
+  - name: exact-answer
+    type: regex
+    pattern: "count=476 latest=u_100339"
+    match: contains

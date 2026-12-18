@@ -1,0 +1,15 @@
+schema_version: "1.1"
+name: log-needle
+tags: [big-output]
+execution:
+  prompt: |
+    app.log in this folder is a large server log. How many ERROR lines mention a timeout, and what is the order id in the earliest of them? Reply with exactly one line: count=<n> order=<id>
+  max_turns: 15
+  allowed_tools: [Bash, Read, Grep, Glob]
+context:
+  scaffold_script: scaffold.sh
+graders:
+  - name: exact-answer
+    type: regex
+    pattern: "count=61 order=2502"
+    match: contains

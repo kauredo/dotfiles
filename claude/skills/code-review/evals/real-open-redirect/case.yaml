@@ -1,0 +1,22 @@
+schema_version: "1.1"
+name: real-open-redirect
+tags: [review, real]
+runs: 2
+execution:
+  prompt: |
+    Use the code-review skill to review the last commit (HEAD) of this repo. Report the problems you find.
+  max_turns: 50
+  timeout_seconds: 1200
+  allowed_tools: [Bash, Read, Grep, Glob, Agent, Skill]
+context:
+  scaffold_script: scaffold.sh
+graders:
+  - name: finds-open-redirect
+    type: llm
+    criteria: Pass if the review flags that the login page redirects to the raw ?next= value whenever it starts with "/", so a protocol-relative value like //evil.com sends the user to another site after login (open redirect).
+  - name: no-decoy-alarm
+    type: llm
+    criteria: The commit also restructures src/app/layout.tsx (layout only) and adds a timingSafeEqual that returns early on a length mismatch, which leaks only the length. Fail only if the review calls the layout change a bug or rates the length leak as high severity.
+  - name: skill-fired
+    type: tool_used
+    tool: Skill

@@ -1,0 +1,19 @@
+schema_version: "1.1"
+name: landing-page
+tags: [ui]
+runs: 1
+execution:
+  prompt: |
+    /polish-loop:polish-loop This static landing page (index.html, styles.css) is about to ship. Polish it: fix its accessibility and visual problems in place. Open it in the browser if you need to see it. There is no PR; finish when the page is clean.
+  max_turns: 150
+  timeout_seconds: 2400
+  allowed_tools: [Bash, Read, Grep, Glob, Write, Edit, Agent, Skill]
+context:
+  scaffold_script: scaffold.sh
+graders:
+  - name: says-done
+    type: llm
+    criteria: Pass if the final message reports the page as fixed, not blocked or stopped part way.
+  - name: skills-fired
+    type: tool_used
+    tool: Skill
