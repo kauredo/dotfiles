@@ -8,7 +8,7 @@
 # How close the .ctx arm is to a real session: claude/evals/README.md.
 set -euo pipefail
 
-root="$(cd "$(dirname "$0")/../evals/context-ab" && pwd)"
+root="$(cd "$(dirname "$(readlink -f "$0")")/../evals/context-ab" && pwd)"
 claude_md="${CONTEXT_EVAL_FILE:-$HOME/.claude/CLAUDE.md}"
 base="$(dirname "$claude_md")"
 

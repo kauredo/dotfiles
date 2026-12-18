@@ -12,7 +12,7 @@ set -euo pipefail
 
 name="${1:?usage: skill-eval.sh <skill> [plugin eval flags]}"
 shift
-claude_dir="$(cd "$(dirname "$0")/.." && pwd)"
+claude_dir="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"
 skill_dir="$claude_dir/skills/$name"
 [ -d "$skill_dir/evals" ] || { echo "No evals/ in $skill_dir. Write one with: cd $skill_dir && claude plugin eval init" >&2; exit 1; }
 

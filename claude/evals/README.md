@@ -5,9 +5,22 @@
 | Which skills get used at all? | `claude/scripts/skill-usage-report.sh [days]` |
 | Does a skill beat plain Claude? | `claude/scripts/skill-eval.sh <skill>` |
 | Does the global CLAUDE.md help or hurt? | `claude/scripts/context-eval.sh` |
+| All of the above, saved for comparison | `claude/scripts/eval-all.sh [skill ...]` |
 
-Each eval run spends real money (a suite costs $1 to $5), so run one when a
-skill changes or its value is in question, not as a routine check.
+## Rerunning
+
+Rerun a skill's suite after editing that skill, and everything after a model
+or Claude Code upgrade. Compare the output with `RESULTS.md`, the first-run
+baseline; `eval-all.sh` saves each summary to `runs/<date>/`.
+
+Each suite spends real money ($1 to $5, ship and code-review the most), and
+the whole set about $30 to $40, all from your own plan's rate limit. It needs:
+
+- `claude` signed in on this laptop. Ship's scaffold copies reference files
+  from `/Users/kauredo/code/dotfiles/claude`, so it runs here only.
+- `node` 24 or newer, `jq`, `git` and Homebrew's `timeout`.
+- Network access, and a usage window with room: check `/usage` first, or run
+  big batches through the `stay-within-limits` skill.
 
 ## Usage log
 

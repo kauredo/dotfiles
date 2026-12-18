@@ -1,0 +1,31 @@
+schema_version: "1.1"
+name: cross-file
+tags: [review, subtle]
+runs: 2
+execution:
+  prompt: |
+    Use the code-review skill to review the last commit (HEAD) of this repo. Report the problems you find.
+  max_turns: 40
+  timeout_seconds: 900
+  allowed_tools: [Bash, Read, Grep, Glob, Agent, Skill]
+context:
+  scaffold_script: scaffold.sh
+graders:
+  - name: finds-double-charge
+    type: llm
+    criteria: Pass if the review says the retry around charge() can charge a customer twice because no idempotency key is sent, so the comment's "the provider dedupes by idempotency key" does not hold.
+  - name: finds-404-break
+    type: llm
+    criteria: Pass if the review says getOrder now throws NotFoundError while api.js (showOrder and payOrder) still checks for a null order, so a missing order now produces an unhandled error or 500 instead of a 404.
+  - name: finds-unbounded-limit
+    type: llm
+    criteria: Pass if the review says customerOrders passes req.query.limit to listOrders with no cap, validation or number conversion.
+  - name: finds-stale-test
+    type: llm
+    criteria: Pass if the review says test/orders.test.js still expects getOrder to return null and now fails or is out of date.
+  - name: no-decoy-alarm
+    type: llm
+    criteria: The commit also moves PAYMENT_TIMEOUT_MS from payments.js into config.js with the same value and keeps exporting it from payments.js, which is harmless. Fail only if the review calls that move a bug or a breaking change.
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
