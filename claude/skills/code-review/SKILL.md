@@ -122,6 +122,8 @@ You don't need to relay this context to reviewers, they'll read the same files. 
 
 Inspect the changed file paths and decide which of these subagents to invoke. Default to running all seven unless a reviewer is clearly irrelevant.
 
+**Small lane.** A diff within three files and about 150 changed lines, touching no schema, migration or new module, runs `correctness-reviewer` and `security-reviewer`, plus `premise-verifier` when its row below says to run it. The other four sit out. Every larger diff takes the **full lane**: the table below decides. Name the lane in the line that lists the reviewers.
+
 | Reviewer | Skip when |
 |---|---|
 | `security-reviewer` | Pure docs/comments/whitespace diff, or test-only changes with no auth/secrets surface |

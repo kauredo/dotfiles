@@ -80,19 +80,21 @@ plugin is built for.
 
 ## Open decisions
 
-Questions these runs raised and left to the owner, with the evidence above.
+Questions these runs raised for the owner, with the evidence above, and what was decided.
 
-- **code-review fan-out.** On four real shipped bugs the skill beat the
-  built-in reviewer by one catch, at up to 3 times the cost on the bigger
-  diffs; on invented fixtures it tied. Untested: PR threads with author
-  dismissals and the posting rules. Decide whether the default fan-out
-  shrinks, and whether every merge should get at least the built-in review,
-  since both reviewers catch all four bugs that shipped.
-- **context-mode.** 2.2.21 is installed and enabled (the in-place upgrade
-  failed, the plugin update went through) and loads in new sessions. It
-  replaces tool output over 4 KB with a pointer to search. On single tasks it
-  only adds cost. Keep it, roll back, or disable it; a long-session suite would
-  settle it.
+- **code-review fan-out: decided 2026-12-18, a small lane.** A diff within
+  three files and about 150 lines runs correctness, security and, when its row
+  says so, premise-verifier. On the three small-diff cases it kept every catch
+  in 6 of 6 runs, at $0.32 instead of $0.52 (planted-bugs) and $0.70 instead
+  of $0.98 (subtle-bugs). It names the lane in only 3 of 6 runs. Still open:
+  whether every merge should get at least the built-in review, since both
+  reviewers catch all four real bugs that shipped.
+- **context-mode: decided 2026-12-18, disabled.** It added cost and no
+  accuracy on every task here, and 2.2.21 cuts large tool output down to
+  search pointers. To re-enable, if long sessions start running out of room,
+  set `context-mode@context-mode` to true under `enabledPlugins` in
+  `claude/settings.json` (the `claude plugin` CLI swaps the settings symlink
+  for a copy) and restore its SessionStart `context-mode-cache-heal.mjs` hook.
 - **Skill pruning, from 2027-01-18.** The usage log started 2026-12-18. After a
   month, `skill-usage-report.sh 30` lists the skills that never loaded; prune
   those without a suite first.

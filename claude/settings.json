@@ -58,16 +58,6 @@
           }
         ]
       }
-    ],
-    "SessionStart": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "\"$HOME/.claude/hooks/context-mode-cache-heal.mjs\""
-          }
-        ]
-      }
     ]
   },
   "workflowKeywordTriggerEnabled": false,
@@ -86,7 +76,7 @@
   "enabledPlugins": {
     "code-simplifier@claude-plugins-official": false,
     "ruby-lsp@claude-plugins-official": true,
-    "context-mode@context-mode": true,
+    "context-mode@context-mode": false,
     "builder-skills@builder-skills": false
   },
   "extraKnownMarketplaces": {
