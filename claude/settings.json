@@ -48,7 +48,8 @@
     "code-simplifier@claude-plugins-official": false,
     "ruby-lsp@claude-plugins-official": true,
     "context-mode@context-mode": false,
-    "builder-skills@builder-skills": false
+    "builder-skills@builder-skills": false,
+    "ponytail@ponytail": true
   },
   "extraKnownMarketplaces": {
     "context-mode": {
@@ -73,6 +74,12 @@
       "source": {
         "source": "github",
         "repo": "UpSpeech/agent-kit"
+      }
+    },
+    "ponytail": {
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail"
       }
     }
   },

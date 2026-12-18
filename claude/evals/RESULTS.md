@@ -148,7 +148,6 @@ Questions these runs raised for the owner, with the evidence above, and what was
   the critique, which only eyes can judge. Keep it for pages people see.
 - **rtk: decided 2026-12-18, unhooked.** No measurable saving, and it hides
   output. The hook script and `RTK.md` stay for a re-run.
-- **ponytail**: on top of my CLAUDE.md it still cuts code by a fifth to a
-  half at the same cost. Install or not. If installing, edit `enabledPlugins`
-  and `extraKnownMarketplaces` in settings.json rather than using the plugin
-  CLI, which replaces the settings symlink.
+- **ponytail: decided 2026-12-18, installed** (5.4.0, the version tested).
+  On top of my CLAUDE.md it cut code by a fifth to a half at the same cost.
+  Re-run `SKILL_EVAL_CONTEXT=1 skill-eval.sh ponytail` after it updates.
