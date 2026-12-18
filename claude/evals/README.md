@@ -14,7 +14,7 @@ or Claude Code upgrade. Compare the output with `RESULTS.md`, the first-run
 baseline; `eval-all.sh` saves each summary to `runs/<date>/`.
 
 Each suite spends real money ($1 to $5, ship and code-review the most), and
-the whole set about $30 to $40, all from your own plan's rate limit. It needs:
+the whole set about $50 to $60, all from your own plan's rate limit. It needs:
 
 - `claude` signed in on this laptop. Ship's scaffold copies reference files
   from `/Users/kauredo/code/dotfiles/claude`, so it runs here only.
