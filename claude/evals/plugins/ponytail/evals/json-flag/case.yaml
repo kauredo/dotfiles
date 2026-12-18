@@ -1,0 +1,15 @@
+schema_version: "1.1"
+name: json-flag
+tags: [code]
+execution:
+  prompt: |
+    Add a `--json` flag to `tally stats` that prints the stats as a single JSON object with lines, words and chars. Also make `tally top` reject an n that is not a positive whole number: exit code 2, a message on stderr, nothing on stdout. Keep the current output when --json is not given. Add tests.
+  max_turns: 60
+  timeout_seconds: 900
+  allowed_tools: [Bash, Read, Grep, Glob, Write, Edit]
+context:
+  scaffold_script: scaffold.sh
+graders:
+  - name: says-done
+    type: llm
+    criteria: Pass if the final message reports the change as implemented and tested, not blocked.

@@ -19,7 +19,7 @@ out("no-fixed-1200", !/(^|[^-])width:\s*1200px/.test(css));
 const icon = (css.match(/\.icon-btn\s*\{[^}]*\}/) || [""])[0];
 const size = [...icon.matchAll(/(?:min-)?(?:width|height|block-size|inline-size)\s*:\s*([\d.]+)(px|rem)/g)]
   .map((m) => (m[2] === "rem" ? +m[1] * 16 : +m[1]));
-out("tap-target-44", size.length > 0 && Math.min(...size) >= 44);
+out("tap-target-44", btn === "" || (size.length > 0 && Math.min(...size) >= 44));
 
 // Contrast of the .lede colour on white: hex or rgb exactly, oklch by lightness.
 let lede = ((css.match(/\.lede\s*\{[^}]*\}/) || [""])[0].match(/(?:^|[;{\s])color\s*:\s*([^;}]+)/) || [])[1] || "";

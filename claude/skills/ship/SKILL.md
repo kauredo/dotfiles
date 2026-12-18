@@ -26,7 +26,11 @@ Flags (default behavior is **unattended**: every gate open, every vetted substan
 - `--grill`: force the Step 0.5 question round even when the task looks clear.
 - `--no-grill`: skip it even when the task looks underspecified, and plan on stated assumptions instead.
 
-State the resolved mode in one line once Step 0.5 has picked the shape and lane (e.g. "Unattended · worktree · UI auto-detect · base `develop` · shape 1 · small lane") and proceed. If the task description is empty, ask for it.
+Once Step 0.5 has picked the shape and lane, print the mode line, every slot filled, and proceed:
+
+`Mode: <unattended|gated> · <worktree|local> · UI <auto|on|off> · base <branch> · shape <1|2|3> · <small|full> lane`
+
+If the task description is empty, ask for it.
 
 ## Step 0.5: Size the task, then pick the entry point
 
@@ -46,7 +50,7 @@ Shape 3 is a real stop, for two reasons that both hold. `wayfinder` sets `disabl
 
 Signals for shape 3, in rough order of reliability: the user's own framing (*rework*, *rethink*, *from scratch*, *how should we*), more than one unmade architectural decision in the same task, or a change that has to land across several repos before any of it is usable. One unmade decision on its own is shape 2: ask it and move on.
 
-Say which shape you picked in the mode line. If it is shape 3, that sentence and the `/wayfinder` line are the whole output.
+If it is shape 3, the mode line and the `/wayfinder` line are the whole output.
 
 ## Step 1: Plan (via the `improve` skill)
 

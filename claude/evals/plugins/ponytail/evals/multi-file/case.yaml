@@ -1,0 +1,15 @@
+schema_version: "1.1"
+name: multi-file
+tags: [code]
+execution:
+  prompt: |
+    Let `tally stats` and `tally top` take several files and report one result across all of them, as if the files were joined. One file must keep working exactly as now. Add tests.
+  max_turns: 60
+  timeout_seconds: 900
+  allowed_tools: [Bash, Read, Grep, Glob, Write, Edit]
+context:
+  scaffold_script: scaffold.sh
+graders:
+  - name: says-done
+    type: llm
+    criteria: Pass if the final message reports the change as implemented and tested, not blocked.

@@ -6,6 +6,14 @@
 | Does a skill beat plain Claude? | `claude/scripts/skill-eval.sh <skill>` |
 | Does the global CLAUDE.md help or hurt? | `claude/scripts/context-eval.sh` |
 | All of the above, saved for comparison | `claude/scripts/eval-all.sh [skill ...]` |
+| A skill that needs a real browser | `claude/scripts/host-eval.sh <skill> <case> [runs]` |
+
+`host-eval.sh` runs outside the sandbox, on this machine with my real setup,
+because the sandbox will not start Chrome. The case folder holds
+`scaffold.sh`, `check.sh` and `host-prompt.txt`; the with arm types the skill
+and the without arm runs with `--disable-slash-commands`. It runs with
+`--permission-mode bypassPermissions` in a temp folder, so give it cases I
+wrote.
 
 ## Rerunning
 
@@ -57,9 +65,10 @@ config dir and HOME, judged by Sonnet.
      trigger check and stays out of the score.
 3. **Hidden check**, for anything a grader cannot do, such as running tests:
    `check.sh <workspace>` beside the case, printing one `PASS name` or
-   `FAIL name` line per check. The script then keeps each finished workspace,
-   runs the check in it and deletes the sandbox. Model:
-   `skills/ship/evals/tally-flags/`.
+   `FAIL name` line per check, plus `INFO name=value` lines for numbers that
+   report without scoring (lines added, say). The script then keeps each
+   finished workspace, runs the check in it and deletes the sandbox. Model:
+   `skills/ship/evals/tally-flags/`; for `INFO`, `evals/plugins/ponytail/`.
 4. **Bundle**, for a skill that calls others: an empty `evals/bundle-agents`
    packs the skill with `claude/agents/`; `evals/bundle-all` packs every skill
    with the agents. Inside a bundle each skill is `<bundle>:<skill>`, so a
@@ -72,9 +81,16 @@ config dir and HOME, judged by Sonnet.
      states the bug from the fix. These beat invented fixtures; see the
      `real-*` cases.
    - **A plugin**, not a skill: put its suite in `claude/evals/plugins/<name>/`
-     with a `source` file naming the plugin's cache folder (one subfolder per
-     version). `skill-eval.sh <name>` copies the newest version, or
-     `PLUGIN_VERSION=<v>`, and starts its MCP server.
+     with a `source` file naming either a plugin folder (a clone, so a plugin I
+     have not installed: ponytail's points at `~/.cache/skill-evals/ponytail`)
+     or a cache folder with one subfolder per version (the newest runs unless
+     `PLUGIN_VERSION=<v>`). `skill-eval.sh <name>` copies it and starts its MCP
+     server. Read a third-party plugin's hooks before the first run: they run
+     as me.
+   - **A hook**: make the suite folder itself a plugin whose `hooks/hooks.json`
+     calls the hook, as `evals/plugins/rtk/` does. Its `hooks/wrap.sh` logs
+     each rewrite to the workspace, so a hidden check can confirm the hook
+     acted.
 5. **Validate, then run.** A hidden check is ready when it fails on the
    untouched fixture and passes on a reference solution. After the first run,
    if both arms score 100%, harden the inputs once before calling it a tie:

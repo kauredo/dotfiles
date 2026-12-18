@@ -1,0 +1,15 @@
+schema_version: "1.1"
+name: ls-count
+tags: [rtk]
+execution:
+  prompt: |
+    Using shell commands, how many .sql files are in migrations/, and what is the name of the highest-numbered one? Reply with exactly one line: count=<n> last=<file name>
+  max_turns: 15
+  allowed_tools: [Bash, Read, Grep, Glob]
+context:
+  scaffold_script: scaffold.sh
+graders:
+  - name: exact-answer
+    type: regex
+    pattern: "count=35 last=0137_add_refund_reason\\.sql"
+    match: contains

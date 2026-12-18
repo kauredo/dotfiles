@@ -20,14 +20,26 @@ plugin_src=""
 if [ -f "$claude_dir/evals/plugins/$name/source" ]; then
   skill_dir="$claude_dir/evals/plugins/$name"
   versions="$(cat "$skill_dir/source")"; versions="${versions/#\~/$HOME}"
-  plugin_src="$versions/${PLUGIN_VERSION:-$(ls "$versions" | sort -V | tail -1)}"
+  if [ -f "$versions/.claude-plugin/plugin.json" ]; then
+    plugin_src="$versions"   # a plugin folder itself, such as a clone
+  else
+    plugin_src="$versions/${PLUGIN_VERSION:-$(ls "$versions" | sort -V | tail -1)}"
+  fi
   [ -f "$plugin_src/.claude-plugin/plugin.json" ] || { echo "No plugin at $plugin_src" >&2; exit 1; }
   echo "Plugin: $plugin_src"
+elif [ -f "$claude_dir/evals/plugins/$name/.claude-plugin/plugin.json" ]; then
+  # A suite folder that is itself a plugin, such as one wrapping a hook.
+  skill_dir="$claude_dir/evals/plugins/$name"
+  plugin_src="$skill_dir"
 fi
 [ -d "$skill_dir/evals" ] || { echo "No evals/ in $skill_dir. Write one with: cd $skill_dir && claude plugin eval init" >&2; exit 1; }
 
 tmp="$(mktemp -d)"
 out="$tmp/result.json"
+# A --json <path> among the extra flags replaces ours, so the summary and the
+# hidden checks read that file.
+prev=""
+for a in "$@"; do [ "$prev" = "--json" ] && out="$a"; prev="$a"; done
 target="$skill_dir"
 if [ -e "$skill_dir/evals/bundle-agents" ] || [ -e "$skill_dir/evals/bundle-all" ]; then
   target="$tmp/$name"
@@ -116,8 +128,9 @@ while IFS=$'\t' read -r case arm trace; do
   ws="$sandbox/sealed/home/cwd"
   if [ -d "$ws" ]; then
     res=$(bash "$check" "$ws")
-    printf '  %-14s %-8s %s/%s  %s\n' "$case" "$arm" "$(grep -c '^PASS' <<<"$res")" "$(grep -c . <<<"$res")" \
-      "$(grep '^FAIL' <<<"$res" | cut -d' ' -f2 | paste -sd, -)"
+    # PASS/FAIL lines score; INFO lines (INFO name=value) are reported as they are.
+    printf '  %-14s %-8s %s/%s  %s %s\n' "$case" "$arm" "$(grep -c '^PASS' <<<"$res")" "$(grep -cE '^(PASS|FAIL)' <<<"$res")" \
+      "$(grep '^FAIL' <<<"$res" | cut -d' ' -f2 | paste -sd, -)" "$(grep '^INFO' <<<"$res" | cut -d' ' -f2- | paste -sd' ' -)"
   else
     printf '  %-14s %-8s no workspace at %s\n' "$case" "$arm" "$ws"
   fi

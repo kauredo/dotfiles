@@ -1,0 +1,1 @@
+{ "name": "rtk", "version": "0.0.0", "description": "The rtk Bash rewrite hook from claude/hooks, packed so the eval sandbox can load it" }

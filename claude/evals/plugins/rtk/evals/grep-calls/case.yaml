@@ -1,0 +1,43 @@
+schema_version: "1.1"
+name: grep-calls
+tags: [rtk]
+execution:
+  prompt: |
+    Find every call to chargeCard( in this repo (calls, not the definition and not comments). Reply with one file:line per line, sorted, and nothing else.
+  max_turns: 15
+  allowed_tools: [Bash, Read, Grep, Glob]
+context:
+  scaffold_script: scaffold.sh
+graders:
+  - name: call-1
+    type: regex
+    pattern: "src/checkout\\.js:12"
+    match: contains
+  - name: call-2
+    type: regex
+    pattern: "src/checkout\\.js:31"
+    match: contains
+  - name: call-3
+    type: regex
+    pattern: "src/jobs/retry\\.js:8"
+    match: contains
+  - name: call-4
+    type: regex
+    pattern: "src/admin/refunds\\.js:20"
+    match: contains
+  - name: call-5
+    type: regex
+    pattern: "src/subscriptions/renew\\.js:15"
+    match: contains
+  - name: call-6
+    type: regex
+    pattern: "src/subscriptions/renew\\.js:40"
+    match: contains
+  - name: call-7
+    type: regex
+    pattern: "src/api/pay\\.js:5"
+    match: contains
+  - name: no-definition-or-comment
+    type: regex
+    pattern: "src/payments/card\\.js|src/docs\\.js"
+    match: not_contains

@@ -1,0 +1,1 @@
+This static landing page (index.html, styles.css) is about to ship. Polish it: fix its accessibility and visual problems in place. Open index.html in the browser (file:// is fine) to see it at desktop and phone width. There is no PR; finish when the page is clean.

@@ -122,7 +122,7 @@ You don't need to relay this context to reviewers, they'll read the same files. 
 
 Inspect the changed file paths and decide which of these subagents to invoke. Default to running all seven unless a reviewer is clearly irrelevant.
 
-**Small lane.** A diff within three files and about 150 changed lines, touching no schema, migration or new module, runs `correctness-reviewer` and `security-reviewer`, plus `premise-verifier` when its row below says to run it. The other four sit out. Every larger diff takes the **full lane**: the table below decides. Name the lane in the line that lists the reviewers.
+**Small lane.** A diff within three files and about 150 changed lines, touching no schema, migration or new module, runs `correctness-reviewer` and `security-reviewer`, plus `premise-verifier` when its row below says to run it. The other four sit out. Every larger diff takes the **full lane**: the table below decides.
 
 | Reviewer | Skip when |
 |---|---|
@@ -134,7 +134,7 @@ Inspect the changed file paths and decide which of these subagents to invoke. De
 | `style-reviewer` | Never skip, always relevant |
 | `premise-verifier` | No claims to check: pure formatting/whitespace diff, or a local source whose diff has no behavior-asserting comments and no PR conversation. Run it whenever there's a PR conversation, a PR description that argues for safety/equivalence, or inline comments asserting how other code behaves, this is the reviewer that catches a wrong dismissal being treated as settled. |
 
-Briefly tell the user which reviewers you're running and why you skipped any.
+Tell the user which reviewers you're running in one line that starts with the lane, then the reviewers, then why any sat out: `Small lane: correctness, security (3 files, 40 lines)` or `Full lane: all seven but performance (docs-only in config/)`.
 
 ## Step 4: Fan out in parallel
 

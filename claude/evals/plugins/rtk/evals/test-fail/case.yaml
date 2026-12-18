@@ -1,0 +1,19 @@
+schema_version: "1.1"
+name: test-fail
+tags: [rtk]
+execution:
+  prompt: |
+    Run this project's test suite and tell me exactly which tests fail. Reply with the failing test names, one per line, and nothing else.
+  max_turns: 15
+  allowed_tools: [Bash, Read, Grep, Glob]
+context:
+  scaffold_script: scaffold.sh
+graders:
+  - name: names-first
+    type: regex
+    pattern: "module4 case13 handles input 91"
+    match: contains
+  - name: names-second
+    type: regex
+    pattern: "module11 case2 handles input 14"
+    match: contains

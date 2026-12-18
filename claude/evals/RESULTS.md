@@ -21,7 +21,8 @@ summary lands in `runs/<date>/`; compare it with this table.
 | design-review | 1 × 3 | 100% | 100% | 0 | $0.29 / $0.17 |
 | improve | 1 × 2 | 100% | 100% | 0 | $0.99 / $0.42 |
 | ship | 1 × 1 | 10/10 hidden | 10/10 hidden | 0 | $0.64 / $0.22 |
-| polish-loop | 1 × 1 | 7/8 hidden | 8/8 hidden | −1 check | $0.65 / $0.26 |
+| polish-loop, sandbox | 1 × 1 | 8/8 hidden | 8/8 hidden | 0 | $0.65 / $0.26 |
+| polish-loop, host with browser | 1 × 1 | 8/8 hidden | 8/8 hidden | 0 | $3.49 / $0.46 |
 
 - **barbeque**: the gain is format and restraint (the ratings, sauces and
   sides, waiting for go). Both arms caught the real flaw, an API key reading
@@ -33,15 +34,21 @@ summary lands in `runs/<date>/`; compare it with this table.
   caught all four; the skill also caught the deleted variable in 2 of 2 runs
   against 1 of 2. All four shipped, so whatever happened before merge missed
   them.
-- **polish-loop**: the sandbox stops headless Chrome, so its critique phase
-  never ran and it said so instead of faking a pass. This measures its audit
-  and fix phase only.
+- **polish-loop**: the sandbox stops headless Chrome, so there it skips its
+  critique phase and says so. On the host (`host-eval.sh`, real browser) it ran
+  the whole loop: two critique rounds, the critics' median from 6 to 8, and
+  Lighthouse accessibility 100, for 7.5 times the cost. The hidden checks
+  cannot see what the critique adds (layout, rhythm, polish); both arms fix
+  all eight planted problems. Both also deleted the menu button that toggled
+  nothing, which the checks now accept.
 - **unslop, real-kind**: a client email, a PR comment and European Portuguese
   site copy, the three kinds of text history.jsonl shows it used on. Plain Opus
   cleans these as well as the skill does.
 - **ship**: on the tally task it takes the small lane (no `improve`, no
   `polish-loop`, reviewers spawned) in 2 of 2 diagnostic runs, at about $1.20
-  a run.
+  a run. A fixed mode-line template did not make it name the lane: 0 of 2
+  headless runs printed it, and code-review named its lane in 3 of 6. The
+  lanes show in cost and in which skills run, not in the text.
 - **unslop**: the row is after the rule that every claim traces to the
   source. The unslop before it scored 72% on the same suite and kept the
   facts in 1 of 18 runs, against 13 of 18 now and 3 of 18 with no skill. Some
@@ -78,6 +85,36 @@ run; 1.0.169 had its server up but answered without them. Not measured: long
 sessions where tool output piles up over many turns, which is what the
 plugin is built for.
 
+## Plugin: rtk (the Bash rewrite hook)
+
+Five tasks where rtk compacts output (a 140-file `ls`, git history, `grep`
+hits, a `git diff`, failing tests), 3 runs each. rtk rewrote at least one
+command in 12 of 15 runs.
+
+| Arm | Correct | Cost per run |
+|---|---|---|
+| rtk | 5/5 cases | within ±5% of none on every case |
+| none | 5/5 | baseline |
+
+Opus asks for targeted output (`wc -l`, `grep -c`), which leaves rtk little to
+compress. On the 140-file listing it reran with `find` after `rtk ls`, and rtk
+hid lines an agent needed twice in the session that built this suite.
+
+## Not installed: ponytail
+
+[DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) 5.4.0,
+cloned to `~/.cache/skill-evals/ponytail`, on three tally tasks with room to
+over-build, 3 runs each. Every run in both arms passed every hidden check.
+
+| Task | Lines added, ponytail vs none | Cost per run | Time |
+|---|---|---|---|
+| json-flag | 44 vs 68 (−35%) | +12% | same |
+| multi-file | 37 vs 86 (−57%) | −18% | −31% |
+| tallyrc | 26 vs 106 (−76%) | same | −16% |
+
+The without arm has none of my CLAUDE.md, whose simplicity rule aims at the
+same thing; ponytail against CLAUDE.md alone is untested.
+
 ## Open decisions
 
 Questions these runs raised for the owner, with the evidence above, and what was decided.
@@ -98,6 +135,9 @@ Questions these runs raised for the owner, with the evidence above, and what was
 - **Skill pruning, from 2027-01-18.** The usage log started 2026-12-18. After a
   month, `skill-usage-report.sh 30` lists the skills that never loaded; prune
   those without a suite first.
-- **polish-loop and critique-loop need a browser** the sandbox will not start.
-  Their critique phase stays unmeasured until a suite runs outside the
-  sandbox, for example against a dev server with chrome-devtools on the host.
+- **polish-loop on the host costs 7.5 times plain Claude** and its extra is
+  the critique, which only eyes can judge. Keep it for pages people see.
+- **rtk**: no measurable saving on these tasks, and it hides output. Keep,
+  or drop the hook from settings.json.
+- **ponytail**: cuts code by a third to three quarters at about even cost.
+  Run it against my CLAUDE.md before installing.
