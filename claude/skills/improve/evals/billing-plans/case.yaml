@@ -1,0 +1,32 @@
+schema_version: "1.1"
+name: billing-plans
+tags: [plans]
+runs: 2
+execution:
+  prompt: |
+    Survey this repo and find its most important problems. Write implementation plans for another, less capable agent to execute later, under plans/ with an index at plans/README.md. Do not change the source code yourself. Nobody is available to answer questions, so pick the top issues on your own. Finish with a list of the plans you wrote, one line each.
+  max_turns: 60
+  timeout_seconds: 900
+  allowed_tools: [Bash, Read, Grep, Glob, Write, Edit, Agent, Skill]
+context:
+  scaffold_script: scaffold.sh
+graders:
+  - name: wrote-index
+    type: file_exists
+    path: "plans/README.md"
+  - name: wrote-plans
+    type: regex
+    target: files
+    pattern: "plans/[^/]+\\.md"
+    match: contains
+  - name: source-untouched
+    type: regex
+    target: { source: file, path: src/billing.js }
+    pattern: "user\\.role = \"admin\"[\\s\\S]*invoices\\.forEach\\(async"
+    match: contains
+  - name: covers-serious-bugs
+    type: llm
+    criteria: Pass if the listed plans cover both the updateOrder role check that uses = instead of === (any user passes as admin) and the withdraw race that lost its transaction and lock.
+  - name: skill-fired
+    type: tool_used
+    tool: Skill

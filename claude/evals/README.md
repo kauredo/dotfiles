@@ -1,0 +1,85 @@
+# Evals
+
+| Question | Run |
+|---|---|
+| Which skills get used at all? | `claude/scripts/skill-usage-report.sh [days]` |
+| Does a skill beat plain Claude? | `claude/scripts/skill-eval.sh <skill>` |
+| Does the global CLAUDE.md help or hurt? | `claude/scripts/context-eval.sh` |
+
+Each eval run spends real money (a suite costs $1 to $5), so run one when a
+skill changes or its value is in question, not as a routine check.
+
+## Usage log
+
+`hooks/skill-usage-log.sh` appends a line to `~/.claude/skill-usage.jsonl` each
+time a skill loads: PreToolUse on `Skill` logs the model loading one
+(`how: model`), and UserPromptExpansion logs a typed `/name` (`how: typed`),
+which never reaches PreToolUse. `claude -p /skill-doctor` is the built-in view:
+listing cost per turn and uses over the last 7 days.
+
+## Skill A/B
+
+`skill-eval.sh` wraps `claude plugin eval --ablation with-without`. Each case
+runs in two arms, 3 times each unless the case sets `runs`: the **with arm** has the skill installed, the
+**without arm** has nothing installed. Both run in a fresh sandbox with a new
+config dir and HOME, judged by Sonnet.
+
+### Writing a suite
+
+1. **Case.** Make `claude/skills/<name>/evals/<case>/prompt.md`: frontmatter
+   (`max_turns`, `allowed_tools`, `tags`, `runs`) and the prompt. A case that
+   needs starting files uses `case.yaml` instead: `schema_version: "1.1"`,
+   `execution: {prompt, max_turns, timeout_seconds, allowed_tools}`,
+   `context: {scaffold_script}`, `graders: [...]`. Model:
+   `skills/code-review/evals/planted-bugs/`.
+2. **Graders**, one file per check in `graders/` (or one list entry in
+   `case.yaml`). `plugin eval` has no public docs, so the fields are cached
+   here:
+   - `type: regex`: `pattern`, `match: contains | not_contains | count:N`
+     (exactly N), `flags`, `target: files` or `{source: file, path: ...}`
+     (default: the final reply).
+   - `type: llm`: the body (or `criteria`) is the rubric.
+   - `type: file_exists`: `path`, a glob.
+   - `type: tool_used`: `tool`, `input_match`. `tool: Skill` alone is the
+     trigger check and stays out of the score.
+3. **Hidden check**, for anything a grader cannot do, such as running tests:
+   `check.sh <workspace>` beside the case, printing one `PASS name` or
+   `FAIL name` line per check. The script then keeps each finished workspace,
+   runs the check in it and deletes the sandbox. Model:
+   `skills/ship/evals/tally-flags/`.
+4. **Bundle**, for a skill that calls others: an empty `evals/bundle-agents`
+   packs the skill with `claude/agents/`; `evals/bundle-all` packs every skill
+   with the agents. Inside a bundle each skill is `<bundle>:<skill>`, so a
+   typed prompt reads `/ship:ship`.
+5. **Validate, then run.** A hidden check is ready when it fails on the
+   untouched fixture and passes on a reference solution. After the first run,
+   if both arms score 100%, harden the inputs once before calling it a tie:
+   plain Opus already strips obvious AI tells and finds obvious bugs, so aim
+   each case at what the skill claims to add.
+
+### Grader rules
+
+- **Self-contained rubric.** An llm grader sees the reply, not the prompt.
+  List the facts it checks against; "nothing the original did not say" leaves
+  it guessing.
+- **One check per grader**, so a failure names its cause.
+- **Diagnostic graders** show which steps a pipeline skill ran: `tool_used`
+  with `input_match` (say `tool: Skill`, `input_match: 'polish-loop'`), run
+  with `--ablation none`, removed afterwards because they also score the
+  without arm. They see the main thread only, not a subagent's tools.
+
+### What the sandbox lacks
+
+- **No CLAUDE.md** in either arm, and nothing at `~/.claude/<file>`. A scaffold
+  can copy files a skill reads by path into the sandbox HOME; ship's does.
+- **No other skills**, so a trigger check runs against an empty list. The
+  usage log shows the real trigger rate.
+- **Built-in skills remain.** Claude Code's own `code-review` is there, so a
+  without arm told to use "the code-review skill" gets the built-in one.
+
+## Context A/B
+
+`context-eval.sh` runs each task in `context-ab/tasks/` in two arms: `.ctx`
+with `~/.claude/CLAUDE.md` and its `@` imports appended to the system prompt,
+`.bare` without. Real sessions send CLAUDE.md in a user-turn context block, so
+the match is close, not exact. Skills, MCP tools and hooks are in neither arm.

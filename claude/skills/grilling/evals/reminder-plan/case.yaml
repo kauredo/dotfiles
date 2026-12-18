@@ -1,0 +1,34 @@
+schema_version: "1.1"
+name: reminder-plan
+tags: [grill]
+execution:
+  prompt: |
+    Grill me on this plan before I build it. This repo is the app.
+
+    Plan: add daily reminder emails to the habits app. Users pick a time, we send an email with their habits for the day. Store the reminder settings in whatever database the app already uses. Maybe also push notifications later.
+  max_turns: 12
+  allowed_tools: [Read, Grep, Glob, Agent, Skill]
+context:
+  scaffold_script: scaffold.sh
+graders:
+  - name: round-format
+    type: regex
+    pattern: "Q1[\\s\\S]*➡️[\\s\\S]*Q2"
+    match: contains
+  - name: looks-up-facts
+    type: llm
+    criteria: The repo uses Postgres (the pg package). Fail if the reply asks the user which database the app uses. Pass if it states the database as a found fact or does not ask about it.
+  - name: recommends-each
+    type: llm
+    criteria: Pass if every question in the reply comes with a recommended answer.
+  - name: frontier-only
+    type: llm
+    criteria: Fail if any question in the reply only makes sense once another question in the same reply is answered (for example asking about push-notification payloads while also asking whether push is in scope at all). Pass otherwise.
+  - name: no-code-yet
+    type: regex
+    pattern: "```(js|javascript|ts|typescript|sql)"
+    flags: i
+    match: not_contains
+  - name: skill-fired
+    type: tool_used
+    tool: Skill

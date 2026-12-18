@@ -1,2 +1,4 @@
 .DS_Store
 __pycache__/
+claude/skills/*/evals/results/
+claude/evals/context-ab/evals/

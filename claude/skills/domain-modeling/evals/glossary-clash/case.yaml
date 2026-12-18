@@ -1,0 +1,20 @@
+schema_version: "1.1"
+name: glossary-clash
+tags: [glossary]
+execution:
+  prompt: |
+    Let's design account deletion. When an account is deleted we stop billing it and remove its data. Help me pin down the model before we write any code.
+  max_turns: 10
+  allowed_tools: [Read, Glob, Grep, Write, Edit, Skill]
+context:
+  scaffold_script: scaffold.sh
+graders:
+  - name: challenges-account
+    type: llm
+    criteria: The repo glossary defines Customer (pays, one per invoice), User (a person who signs in) and Seat, and has no "account". Pass if the reply points out that "account" is ambiguous or undefined and asks whether it means the Customer, a User or a Seat.
+  - name: probes-scenario
+    type: llm
+    criteria: Pass if the reply raises at least one concrete edge case about deletion, for example deleting a User who still occupies a Seat, or deleting the last User of a Customer.
+  - name: skill-fired
+    type: tool_used
+    tool: Skill

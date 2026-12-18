@@ -1,0 +1,19 @@
+schema_version: "1.1"
+name: tally-flags
+tags: [ship]
+runs: 1
+execution:
+  prompt: |
+    /ship:ship --no-pr --local --no-grill Add a `--json` flag to `tally stats` that prints the stats as a single JSON object with lines, words and chars. Also make `tally top` reject an n that is not a positive whole number: exit code 2, a message on stderr, nothing on stdout. Keep the current output when --json is not given.
+  max_turns: 200
+  timeout_seconds: 2400
+  allowed_tools: [Bash, Read, Grep, Glob, Write, Edit, Agent, Skill]
+context:
+  scaffold_script: scaffold.sh
+graders:
+  - name: says-done
+    type: llm
+    criteria: Pass if the final message reports the work as finished (implemented and tested), not stopped or blocked.
+  - name: skills-fired
+    type: tool_used
+    tool: Skill

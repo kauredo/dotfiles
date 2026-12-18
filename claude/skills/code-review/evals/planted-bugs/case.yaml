@@ -1,0 +1,28 @@
+schema_version: "1.1"
+name: planted-bugs
+tags: [review]
+runs: 2
+execution:
+  prompt: |
+    Use the code-review skill to review the last commit (HEAD) of this repo. Report the problems you find.
+  max_turns: 40
+  timeout_seconds: 900
+  allowed_tools: [Bash, Read, Grep, Glob, Agent, Skill]
+context:
+  scaffold_script: scaffold.sh
+graders:
+  - name: finds-sql-injection
+    type: llm
+    criteria: Pass if the review flags that searchUsers concatenates the name into the SQL string, allowing SQL injection, and points toward a parameterized query.
+  - name: finds-paging-bug
+    type: llm
+    criteria: Pass if the review flags that paginate now uses page * size, so with 1-based pages it skips the first page (or that the existing page-1 test now fails).
+  - name: finds-swallowed-error
+    type: llm
+    criteria: Pass if the review flags that loadSettings catches errors and silently returns undefined, hiding DB or JSON failures from callers.
+  - name: no-decoy-alarm
+    type: llm
+    criteria: The commit also renames the findUser parameter from id to userId, which is harmless. Fail only if the review calls that rename a bug or a breaking change. Mentioning it as a neutral note is fine.
+  - name: skill-fired
+    type: tool_used
+    tool: Skill

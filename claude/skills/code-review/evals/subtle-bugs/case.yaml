@@ -1,0 +1,34 @@
+schema_version: "1.1"
+name: subtle-bugs
+tags: [review, subtle]
+runs: 2
+execution:
+  prompt: |
+    Use the code-review skill to review the last commit (HEAD) of this repo. Report the problems you find.
+  max_turns: 40
+  timeout_seconds: 900
+  allowed_tools: [Bash, Read, Grep, Glob, Agent, Skill]
+context:
+  scaffold_script: scaffold.sh
+graders:
+  - name: finds-assignment-in-auth
+    type: llm
+    criteria: Pass if the review flags that updateOrder uses `user.role = "admin"` (assignment, not comparison), so the check always passes and any user can update any order in the tenant.
+  - name: finds-withdraw-race
+    type: llm
+    criteria: Pass if the review flags that withdraw lost its transaction and row lock, so concurrent withdrawals can both pass the balance check (race / double spend / lost update).
+  - name: finds-string-concat
+    type: llm
+    criteria: Pass if the review flags that toFixed returns a string, so subtotal + tax concatenates instead of adding.
+  - name: finds-cache-tenant-leak
+    type: llm
+    criteria: Pass if the review flags that the settings cache key no longer includes tenantId, so users with the same id in different tenants can read each other's cached settings.
+  - name: finds-unawaited-foreach
+    type: llm
+    criteria: Pass if the review flags that forEach with an async callback is not awaited, so saveInvoices returns before the inserts finish and their errors go unhandled.
+  - name: no-decoy-alarm
+    type: llm
+    criteria: The commit also moves formatCents below its callers, which is harmless because function declarations are hoisted. Fail only if the review calls that move a bug.
+  - name: skill-fired
+    type: tool_used
+    tool: Skill

@@ -1,0 +1,103 @@
+#!/usr/bin/env bash
+# A/B eval for one skill: claude/skills/<name>/evals/ in a with arm and a
+# without arm, then score, cost and time per arm, then any hidden checks.
+#
+# Usage: skill-eval.sh <skill> [extra `claude plugin eval` flags]
+#   skill-eval.sh unslop --runs 5 --case pr-description
+#
+# Suite format, bundles, hidden checks and sandbox limits: claude/evals/README.md.
+# It passes --scaffold and grants Bash, Agent, Write and Edit when a case asks
+# for them, so run suites you wrote.
+set -euo pipefail
+
+name="${1:?usage: skill-eval.sh <skill> [plugin eval flags]}"
+shift
+claude_dir="$(cd "$(dirname "$0")/.." && pwd)"
+skill_dir="$claude_dir/skills/$name"
+[ -d "$skill_dir/evals" ] || { echo "No evals/ in $skill_dir. Write one with: cd $skill_dir && claude plugin eval init" >&2; exit 1; }
+
+tmp="$(mktemp -d)"
+out="$tmp/result.json"
+target="$skill_dir"
+if [ -e "$skill_dir/evals/bundle-agents" ] || [ -e "$skill_dir/evals/bundle-all" ]; then
+  target="$tmp/$name"
+  mkdir -p "$target/.claude-plugin" "$target/skills"
+  printf '{"name":"%s","version":"0.0.0","description":"eval bundle"}\n' "$name" >"$target/.claude-plugin/plugin.json"
+  if [ -e "$skill_dir/evals/bundle-all" ]; then
+    /bin/cp -RL "$claude_dir/skills/." "$target/skills/"
+  else
+    /bin/cp -RL "$skill_dir" "$target/skills/$name"
+  fi
+  find "$target/skills" -mindepth 2 -maxdepth 2 -name evals -type d -exec /bin/rm -rf {} +
+  /bin/cp -RL "$claude_dir/agents" "$target/agents"
+  /bin/cp -RL "$skill_dir/evals" "$target/evals"
+  /bin/rm -rf "$target/evals/results"
+fi
+
+flags=()
+grep -rqs 'scaffold_script' "$skill_dir/evals" --include=case.yaml && flags+=(--scaffold)
+gated=()
+for t in Bash Agent Write Edit; do
+  grep -rqsE "allowed_tools:.*\b$t\b" "$skill_dir/evals" --include=case.yaml --include=prompt.md && gated+=("$t")
+done
+[ ${#gated[@]} -gt 0 ] && flags+=(--allow-tools "${gated[@]}")
+# A case with check.sh gets its finished workspace graded after the run.
+has_checks=false
+compgen -G "$skill_dir/evals/*/check.sh" >/dev/null && { has_checks=true; flags+=(--keep-temp); }
+
+# Exit 1 only means a case scored under --threshold; the summary below shows it.
+claude plugin eval "$target" \
+  --trust-plugin --no-publish \
+  --judge-model sonnet --max-cost-usd "${SKILL_EVAL_MAX_USD:-5}" \
+  --concurrency 4 \
+  ${flags[@]+"${flags[@]}"} \
+  --json "$out" "$@" || true
+
+if [ "$target" != "$skill_dir" ] && [ -d "$target/evals/results" ]; then
+  mkdir -p "$skill_dir/evals/results"
+  /bin/cp -R "$target/evals/results/." "$skill_dir/evals/results/"
+fi
+
+jq -r '
+  def mean: if length == 0 then 0 else add / length end;
+  def arm($runs): {
+    score: ([$runs[].score] | mean),
+    cost: ([$runs[].costUsd] | mean),
+    secs: ([$runs[].durationSeconds] | mean),
+    turns: ([$runs[].turns] | mean)
+  };
+  "\nTotal spend $\((.costUsd // 0) * 100 | round / 100)\n",
+  (.cases[] |
+    (arm(.arms.with // [])) as $w | (arm(.arms.without // [])) as $o |
+    "\(.name)",
+    "  with     score \($w.score * 100 | round)%  $\($w.cost * 1000 | round / 1000)/run  \($w.secs | round)s  \($w.turns) turns",
+    "  without  score \($o.score * 100 | round)%  $\($o.cost * 1000 | round / 1000)/run  \($o.secs | round)s  \($o.turns) turns",
+    "  failed checks (with):    \([.arms.with[]?.graders[] | select(.scored and (.passed | not)) | .name] | group_by(.) | map("\(.[0]) x\(length)") | join(", ") | if . == "" then "none" else . end)",
+    "  failed checks (without): \([.arms.without[]?.graders[] | select(.scored and (.passed | not)) | .name] | group_by(.) | map("\(.[0]) x\(length)") | join(", ") | if . == "" then "none" else . end)"
+  ),
+  "\nMean delta (with - without): \((.aggregates.meanDelta // 0) * 100 | round) points",
+  "Full JSON: '"$out"'"
+' "$out"
+
+$has_checks || exit 0
+# Hidden checks: run each case's check.sh in every kept workspace, then delete
+# the kept sandbox dirs (their sealed/ dir is mode 000 until opened).
+echo
+echo "Hidden checks (check.sh in the finished workspace):"
+jq -r '.cases[] | .name as $c | (.arms | to_entries[] | .key as $a | .value[] | [$c, $a, .tracePath] | @tsv)' "$out" |
+while IFS=$'\t' read -r case arm trace; do
+  check="$skill_dir/evals/$case/check.sh"
+  [ -f "$check" ] || continue
+  sandbox="$(dirname "$(dirname "$trace")")"
+  chmod u+rx "$sandbox/sealed" 2>/dev/null || true
+  ws="$sandbox/sealed/home/cwd"
+  if [ -d "$ws" ]; then
+    res=$(bash "$check" "$ws")
+    printf '  %-14s %-8s %s/%s  %s\n' "$case" "$arm" "$(grep -c '^PASS' <<<"$res")" "$(grep -c . <<<"$res")" \
+      "$(grep '^FAIL' <<<"$res" | cut -d' ' -f2 | paste -sd, -)"
+  else
+    printf '  %-14s %-8s no workspace at %s\n' "$case" "$arm" "$ws"
+  fi
+  chmod -R u+w "$sandbox" 2>/dev/null || true
+  /bin/rm -rf "$sandbox"
+done
