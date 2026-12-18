@@ -82,7 +82,6 @@ Run every shell command as a program with plain arguments, so the permission che
 
 If you are a Claude Fable or Mythos-tier model (`claude-fable-*`) and are writing up security findings or delegating security review, read `~/.claude/fable-security-phrasing.md` first.
 
-@RTK.md
 @writing-style.md
 @suggest-skills.md
 
