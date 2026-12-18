@@ -86,9 +86,9 @@ Questions these runs raised for the owner, with the evidence above, and what was
   three files and about 150 lines runs correctness, security and, when its row
   says so, premise-verifier. On the three small-diff cases it kept every catch
   in 6 of 6 runs, at $0.32 instead of $0.52 (planted-bugs) and $0.70 instead
-  of $0.98 (subtle-bugs). It names the lane in only 3 of 6 runs. Still open:
-  whether every merge should get at least the built-in review, since both
-  reviewers catch all four real bugs that shipped.
+  of $0.98 (subtle-bugs). It names the lane in only 3 of 6 runs. Since both
+  reviewers catch all four real bugs that shipped, CLAUDE.md now has a merge
+  asked of the agent run `/code-review` first.
 - **context-mode: decided 2026-12-18, disabled.** It added cost and no
   accuracy on every task here, and 2.2.21 cuts large tool output down to
   search pointers. To re-enable, if long sessions start running out of room,

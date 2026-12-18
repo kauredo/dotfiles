@@ -67,6 +67,7 @@ Third-party API, library, framework, CLI, cloud service, or SDK behavior: invoke
 - Stage files **by name**. Never `git add -A` or `git add .`, and never stage anything that could hold secrets (`.env`, credentials, keys).
 - If a pre-commit hook fails, fix it and make a NEW commit. Never amend.
 - The message body is prose I will read, so `writing-style.md` applies to it. The conventional-commit format is the only part that is exempt.
+- When I ask you to merge a branch, run `/code-review` on it first, unless `/ship` already reviewed that exact diff. Merge once its CRIT and HIGH findings are fixed or I waive them.
 
 ### 6. Shell Commands the Checker Can Read
 
