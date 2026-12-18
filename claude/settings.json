@@ -71,6 +71,14 @@
     ]
   },
   "workflowKeywordTriggerEnabled": false,
+  "skillOverrides": {
+    "anthropic-skills:android-widget-builder": "off",
+    "anthropic-skills:iphone-widget-builder": "off",
+    "anthropic-skills:built-in-browser": "off",
+    "anthropic-skills:chrome-browser": "off",
+    "anthropic-skills:morning": "off",
+    "anthropic-skills:import-memory": "off"
+  },
   "statusLine": {
     "type": "command",
     "command": "$HOME/.claude/scripts/statusline.sh"
