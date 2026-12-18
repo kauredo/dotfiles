@@ -41,3 +41,17 @@ summary lands in `runs/<date>/`; compare it with this table.
 The .ctx arm starts at about 18.2k prompt tokens, .bare at 12k. In a real
 session the first turn is about 50k: about 6.2k is CLAUDE.md and its imports,
 about 4.5k the skill listing, about 2k context-mode.
+
+## Open decisions
+
+Questions these runs raised and left to the owner, with the evidence above.
+
+- **code-review fan-out.** Three ties with Claude Code's built-in reviewer at
+  up to 3 times the cost. Untested: large diffs, PR threads with author
+  dismissals, the posting rules. Decide whether the default fan-out shrinks.
+- **context-mode 2.x.** Not installed: 2.x replaces every tool output over
+  4 KB with a pointer to search. Upgrade with
+  `claude plugin update context-mode@context-mode` if that trade is wanted.
+- **Skill pruning, from 2027-01-18.** The usage log started 2026-12-18. After a
+  month, `skill-usage-report.sh 30` lists the skills that never loaded; prune
+  those without a suite first.

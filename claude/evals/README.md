@@ -49,8 +49,8 @@ config dir and HOME, judged by Sonnet.
    `case.yaml`). `plugin eval` has no public docs, so the fields are cached
    here:
    - `type: regex`: `pattern`, `match: contains | not_contains | count:N`
-     (exactly N), `flags`, `target: files` or `{source: file, path: ...}`
-     (default: the final reply).
+     (exactly N), `flags`, `target: files`, `trace` (every event of the run,
+     as JSON lines) or `{source: file, path: ...}` (default: the final reply).
    - `type: llm`: the body (or `criteria`) is the rubric.
    - `type: file_exists`: `path`, a glob.
    - `type: tool_used`: `tool`, `input_match`. `tool: Skill` alone is the
@@ -79,7 +79,9 @@ config dir and HOME, judged by Sonnet.
 - **Diagnostic graders** show which steps a pipeline skill ran: `tool_used`
   with `input_match` (say `tool: Skill`, `input_match: 'polish-loop'`), run
   with `--ablation none`, removed afterwards because they also score the
-  without arm. They see the main thread only, not a subagent's tools.
+  without arm. They see the main thread only, not a subagent's tools. A regex
+  with `target: trace` catches what the run said along the way, such as
+  ship's mode line naming its lane.
 
 ### What the sandbox lacks
 
