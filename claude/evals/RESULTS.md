@@ -112,8 +112,17 @@ over-build, 3 runs each. Every run in both arms passed every hidden check.
 | multi-file | 37 vs 86 (−57%) | −18% | −31% |
 | tallyrc | 26 vs 106 (−76%) | same | −16% |
 
-The without arm has none of my CLAUDE.md, whose simplicity rule aims at the
-same thing; ponytail against CLAUDE.md alone is untested.
+Run again with my CLAUDE.md in both arms (`SKILL_EVAL_CONTEXT=1`), 3 runs
+each, every hidden check passing in both:
+
+| Task | Plain | CLAUDE.md | CLAUDE.md + ponytail |
+|---|---|---|---|
+| json-flag | 68 lines | 58 | 47 (−19%) |
+| multi-file | 86 | 63 | 41 (−35%) |
+| tallyrc | 106 | 66 | 35 (−47%) |
+
+CLAUDE.md alone cuts 15 to 38%; ponytail cuts as much again on top, at the
+same cost per run (within 3%) and 3 to 14% faster.
 
 ## Open decisions
 
@@ -137,7 +146,9 @@ Questions these runs raised for the owner, with the evidence above, and what was
   those without a suite first.
 - **polish-loop on the host costs 7.5 times plain Claude** and its extra is
   the critique, which only eyes can judge. Keep it for pages people see.
-- **rtk**: no measurable saving on these tasks, and it hides output. Keep,
-  or drop the hook from settings.json.
-- **ponytail**: cuts code by a third to three quarters at about even cost.
-  Run it against my CLAUDE.md before installing.
+- **rtk: decided 2026-12-18, unhooked.** No measurable saving, and it hides
+  output. The hook script and `RTK.md` stay for a re-run.
+- **ponytail**: on top of my CLAUDE.md it still cuts code by a fifth to a
+  half at the same cost. Install or not. If installing, edit `enabledPlugins`
+  and `extraKnownMarketplaces` in settings.json rather than using the plugin
+  CLI, which replaces the settings symlink.

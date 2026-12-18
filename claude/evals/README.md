@@ -5,6 +5,7 @@
 | Which skills get used at all? | `claude/scripts/skill-usage-report.sh [days]` |
 | Does a skill beat plain Claude? | `claude/scripts/skill-eval.sh <skill>` |
 | Does the global CLAUDE.md help or hurt? | `claude/scripts/context-eval.sh` |
+| Does a skill or plugin beat my setup, not just plain Claude? | `SKILL_EVAL_CONTEXT=1 claude/scripts/skill-eval.sh <name>` |
 | All of the above, saved for comparison | `claude/scripts/eval-all.sh [skill ...]` |
 | A skill that needs a real browser | `claude/scripts/host-eval.sh <skill> <case> [runs]` |
 

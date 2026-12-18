@@ -4,6 +4,7 @@
 #
 # Usage: skill-eval.sh <skill> [extra `claude plugin eval` flags]
 #   skill-eval.sh unslop --runs 5 --case pr-description
+#   SKILL_EVAL_CONTEXT=1 skill-eval.sh ponytail   (both arms get my CLAUDE.md)
 #
 # Suite format, bundles, hidden checks and sandbox limits: claude/evals/README.md.
 # It passes --scaffold and grants Bash, Agent, Write and Edit when a case asks
@@ -62,6 +63,27 @@ elif [ -n "$plugin_src" ]; then
   /bin/rm -rf "$target/evals"
   /bin/cp -R "$skill_dir/evals" "$target/evals"
   /bin/rm -rf "$target/evals/results"
+fi
+
+# SKILL_EVAL_CONTEXT=1: append ~/.claude/CLAUDE.md, @imports inlined, to the
+# system prompt of every case in both arms, so the delta is against my setup.
+if [ "${SKILL_EVAL_CONTEXT:-0}" = 1 ]; then
+  if [ "$target" = "$skill_dir" ]; then
+    target="$tmp/$name"; /bin/cp -RL "$skill_dir" "$target"; /bin/rm -rf "$target/evals/results"
+  fi
+  ctx_md="$HOME/.claude/CLAUDE.md"
+  ctx=$(while IFS= read -r line; do
+    if [[ "$line" =~ ^@([^[:space:]]+)$ ]]; then cat "$(dirname "$ctx_md")/${BASH_REMATCH[1]}"; else printf '%s\n' "$line"; fi
+  done <"$ctx_md")
+  for f in "$target"/evals/*/case.yaml; do
+    [ -f "$f" ] || continue
+    CTX="$(sed 's/^/    /' <<<"$ctx")" awk '{ print } /^execution:$/ { print "  append_system_prompt: |"; print ENVIRON["CTX"] }' "$f" >"$f.tmp" && /bin/mv "$f.tmp" "$f"
+  done
+  for f in "$target"/evals/*/prompt.md; do
+    [ -f "$f" ] || continue
+    CTX="$(sed 's/^/  /' <<<"$ctx")" awk 'NR == 1 && $0 == "---" { print; print "append_system_prompt: |"; print ENVIRON["CTX"]; next } { print }' "$f" >"$f.tmp" && /bin/mv "$f.tmp" "$f"
+  done
+  echo "Context: $ctx_md appended to every case"
 fi
 
 flags=()
