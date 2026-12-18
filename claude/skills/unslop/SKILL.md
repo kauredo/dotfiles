@@ -15,9 +15,9 @@ Edit text to remove AI patterns and add human voice.
 ## Process
 
 1. Scan for the patterns below.
-2. Rewrite. Preserve meaning, match intended tone.
+2. Rewrite. Match intended tone. Every claim in the rewrite traces to the source: its facts, numbers, causes and effects, nothing added.
 3. Add soul (see next section).
-4. Self-audit: "What makes this obviously AI generated?" Fix remaining tells.
+4. Self-audit: "What makes this obviously AI generated?" Fix remaining tells. Done when no tell is left and every sentence traces to the source.
 
 ## Adding soul
 
@@ -28,7 +28,7 @@ Removing patterns is half the job. Sterile, voiceless writing is just as obvious
 - **Acknowledge complexity.** "Impressive but also kind of unsettling" beats "impressive."
 - **Use "I" when it fits.** First person isn't unprofessional.
 - **Let some mess in.** Perfect structure looks machine-made.
-- **Be specific.** Not "this is concerning" but "there's something unsettling about agents churning away at 3am."
+- **Be specific with what the source gives you.** Name its number, its mechanism, its example: "the form rejects postcodes with a space" beats "validation was flaky." Where the source is vague, stay as vague as it is.
 
 ## Patterns to detect and fix
 

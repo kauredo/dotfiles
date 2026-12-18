@@ -2,4 +2,18 @@
 type: llm
 ---
 Pass if the rewrite keeps all three concrete changes: tokens expire after 15 minutes instead of 24 hours, refresh calls are batched, and the AuthHelper class is removed. It must not add changes or numbers that are not in the original.
-You never see the original text, only the list above. Fail only for a new number, name, date, cause or feature that the list does not contain. Arithmetic from listed facts (such as a duration) and small connecting phrases are fine.
+
+Fail if the rewrite states a fact, number, name, cause or effect that the source below does not support. Rephrasing, merging sentences and dropping filler are fine.
+
+Source:
+
+> ## Summary
+> This PR delivers a comprehensive overhaul of our authentication flow — ensuring a seamless, secure, and scalable experience for every user. Moreover, it's worth noting that the token refresh logic has been carefully refactored to gracefully handle edge cases.
+>
+> ## Key Changes
+> - 🔐 **Enhanced Security:** Session tokens now expire after 15 minutes instead of 24 hours.
+> - ⚡ **Improved Performance:** Refresh calls are batched, reducing round trips.
+> - 🧹 **Cleaner Code:** The old `AuthHelper` class has been removed.
+>
+> ## Impact
+> Ultimately, this change is a crucial step toward a more robust platform. Furthermore, it lays the groundwork for future enhancements.
