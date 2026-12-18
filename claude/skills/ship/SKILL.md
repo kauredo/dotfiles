@@ -26,7 +26,7 @@ Flags (default behavior is **unattended**: every gate open, every vetted substan
 - `--grill`: force the Step 0.5 question round even when the task looks clear.
 - `--no-grill`: skip it even when the task looks underspecified, and plan on stated assumptions instead.
 
-State the resolved mode in one line (e.g. "Unattended · worktree · UI auto-detect · base `develop`") and proceed. If the task description is empty, ask for it.
+State the resolved mode in one line once Step 0.5 has picked the shape and lane (e.g. "Unattended · worktree · UI auto-detect · base `develop` · shape 1 · small lane") and proceed. If the task description is empty, ask for it.
 
 ## Step 0.5: Size the task, then pick the entry point
 
@@ -35,6 +35,8 @@ State the resolved mode in one line (e.g. "Unattended · worktree · UI auto-det
 Three shapes:
 
 **1. Buildable now.** The task names what should change and what "done" looks like is checkable. Most tasks. Go straight to Step 1.
+
+Then pick the **lane**. The **small lane** fits a buildable task whose diff you expect to stay within three files and about 150 changed lines, touching no UI, schema or migration and adding no module. It cuts two steps: Step 1 plans inline instead of calling `improve`, and Step 4 is skipped. Steps 1.5, 2, 3, 5 and 6 run in full, so the reviewers still read the diff. Every other task takes the **full lane**. When the diff outgrows the bound mid-build, switch to the full lane and run the steps you cut.
 
 **2. Underspecified, but it still fits one session.** You would have to invent requirements to proceed, and different reasonable guesses produce different work. Call the Skill tool for `grilling` and let it run in rounds until its frontier is empty, then go to Step 1 with the answers. This is the default for a genuinely new idea, and it is what makes `/ship <new idea>` work end to end. `--no-grill` trades this for plan-on-stated-assumptions; `--grill` forces it.
 
@@ -47,6 +49,8 @@ Signals for shape 3, in rough order of reliability: the user's own framing (*rew
 Say which shape you picked in the mode line. If it is shape 3, that sentence and the `/wayfinder` line are the whole output.
 
 ## Step 1: Plan (via the `improve` skill)
+
+**Small lane:** write the plan yourself (steps, the verify check for each, one "done when" line), sort its open questions into the four bins below, and go to Step 1.5.
 
 Invoke the **`improve`** skill (Skill tool) as `improve plan <task>` to produce a scoped, self-contained implementation plan. Bare `improve` runs a full audit and waits for the user to pick findings; the `plan` variant skips both. `improve` is read-only, it surveys and plans, it doesn't edit.
 
@@ -102,6 +106,8 @@ Run the full multi-agent review on the diff (the `/code-review` workflow, inline
 Apply the chosen fixes, then re-run the project checks to confirm still-green.
 
 ## Step 4: Polish
+
+**Small lane:** skip this step.
 
 Invoke the **`polish-loop`** skill (audit → fix → critique-loop until clean). Let it run to a clean pass. Re-run checks once more if it touched code.
 
