@@ -349,7 +349,7 @@ Anything that dies here goes into the `Filtered in vetting` footer with what kil
 - the top-level review body, then
 - each inline comment under its `file:line` anchor.
 
-Do **not** run `gh api` yet. End the drafts with one line telling the user to say the word when they want it posted, and **name the event you intend to submit**, per the severity floor in `~/.claude/github-pending-review.md`. If they later say to post, use the `gh api` form from that same file.
+Do **not** run `gh api` yet. End the drafts with one line telling the user to say the word when they want it posted, and **name the event you intend to submit**, per the severity floor in `~/.claude/github-pending-review.md`. If they later say to post, use the `gh api` form from that same file. Once a review is submitted on an UpSpeech PR, offer to tell the author with `tell-mate`, as a reply in the #engineering thread where they asked for it.
 
 **For non-PR sources** (`--staged`, `--commit`, `--branch`, no argument), draft the concrete fixes as a short plan (one bullet per substantive finding: `file:line` → the change), applying the same triage rules to filter nitpicks first. Don't edit any files yet. End by telling the user to say the word when they want the fixes applied.
 
