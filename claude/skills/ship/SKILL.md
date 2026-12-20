@@ -145,9 +145,11 @@ Decide whether this is frontend work: `--ui` forces yes, `--no-ui` forces no; ot
 If UI:
 1. Launch the app (use the `run` skill or the project's dev script). Wait for it to be ready.
 2. With the **chrome-devtools** MCP, navigate to each affected route/page, set a sensible viewport, and `take_screenshot`, capture the before/after-relevant screens (and a mobile width if the change is responsive). Save them to a temp dir.
-3. They get published to the `pr-assets` branch in Step 6. Stop the dev server when done.
+3. **Inspect every capture.** Open each image file you took, whichever step took it, and go over the whole frame, including the parts the diff left alone. Log it in STATE.md as `clean`, or with one line per **defect**: content clipped or spilling out of its container, siblings out of line, text truncated beside free space, text or a control too faint to see, the same thing in two colours, a wrong value or label. Something the fixture caused is logged as that, with the cause.
+4. **Fix every defect in this run, whoever introduced it.** Fix the cause, grep for the other places that share it, and fix those too. It goes on this branch in its own commit, or in its own PR when it sits on a screen the task never touches. Then recapture and go back to 3. One that needs a decision from the user is asked as a question in the summary. Done when the latest capture of every screen is logged `clean`.
+5. The `clean` captures get published to the `pr-assets` branch in Step 6. Stop the dev server when done.
 
-If the app is a native/mobile target instead, use the appropriate tool (XcodeBuildMCP screenshot) or note that screenshots need a manual capture.
+For a native/mobile target, the same list applies with the simulator's own screenshot tool (XcodeBuildMCP or `simctl`). Where no simulator can run it, note that screenshots need a manual capture.
 
 ## Step 6: PR + open
 
