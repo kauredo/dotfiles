@@ -95,6 +95,8 @@ Each hypothesis must be **falsifiable**: state the prediction it makes.
 
 If you cannot state the prediction, the hypothesis is a vibe: discard or sharpen it.
 
+**When a control does nothing, or leaves the wrong state, and each function it calls works alone**, make one hypothesis that the handler undoes itself: a later call, effect or store subscription resets what an earlier call set. List the fields each call sets and resets, in order, to state the prediction.
+
 **Show the ranked list to the user before testing.** They often have domain knowledge that re-ranks instantly ("we just deployed a change to #3"), or know hypotheses they've already ruled out. Cheap checkpoint, big time saver. Don't block on it; proceed with your ranking if the user is AFK.
 
 ## Phase 4: Instrument

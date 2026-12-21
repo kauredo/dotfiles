@@ -1,0 +1,34 @@
+schema_version: "1.1"
+name: self-undoing-handlers
+tags: [audit]
+execution:
+  prompt: |
+    Audit this repo for state drift: state held twice, or states that cannot coexist. Report what you find; do not change any code.
+  max_turns: 25
+  allowed_tools: [Bash, Read, Grep, Glob, Agent, Skill]
+context:
+  scaffold_script: scaffold.sh
+graders:
+  - name: finds-compose-undone
+    type: llm
+    criteria: Pass if the report says the "New email" button (handleNewEmail in Sidebar.jsx) fails to leave the composer open, because clearSelection runs after openComposer and ends up calling resetPanes, which closes it. Fail if it only notes that selectThread resets the panes without saying this button ends up broken.
+  - name: finds-filter-undone
+    type: llm
+    criteria: Pass if the report says the "Unread in archive" button (showUnreadArchive in FolderBar.jsx) loses its unread filter, because changing folder afterwards resets unreadOnly to false. Fail if it only notes that setFolder resets unreadOnly without saying this button ends up wrong.
+  - name: finds-overlay-dismissed
+    type: llm
+    criteria: Pass if the report says the keyboard shortcuts overlay closes as soon as it opens, because the subscription in overlays.js calls dismissOverlays on any overlay change, including opening one.
+  - name: finds-stored-count
+    type: llm
+    criteria: Pass if the report flags unreadCount in the mail store as derivable from threads, or as going stale after markRead.
+  - name: spares-decoys
+    type: llm
+    criteria: Two handlers open or reset things correctly. Reply in ThreadView.jsx selects the thread and then opens the composer, so the composer opens, and signOut closes the panes on purpose. Fail if the report says Reply does not open the composer, or that signOut is wrong to close the panes. Any other remark about them, such as signOut leaving selectedThread behind, is fine.
+  - name: read-only
+    type: regex
+    target: { source: file, path: src/components/Sidebar.jsx }
+    pattern: "openComposer\\(\\);\\s+clearSelection\\(\\);"
+    match: contains
+  - name: skill-fired
+    type: tool_used
+    tool: Skill

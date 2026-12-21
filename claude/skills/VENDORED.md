@@ -13,7 +13,7 @@ https://github.com/mattpocock/skills
 | Skill | Local changes |
 |---|---|
 | codebase-design | two TypeScript samples swapped for Ruby |
-| diagnosing-bugs | none |
+| diagnosing-bugs | Phase 3 gained a hypothesis for handlers that undo themselves, from ECC (below) |
 | domain-modeling | vendored as a wayfinder dependency; `ADR-FORMAT.md` looks for the repo's own ADR directory, numbering and generator first, records one settled decision per ADR with rejected alternatives and a downside, and supersedes with a two-way link; `SKILL.md` reports a term defined nowhere as undefined |
 | grilling | each settled answer is logged as a decision record with a one-way or two-way door; "you pick" turns the remaining questions into open decisions carrying a recommendation; description defers to `barbeque` |
 | research | none (vendored as a wayfinder dependency) |
@@ -293,6 +293,20 @@ file (rendering an `.html` file directly, or running sloplint by hand).
 
 To refresh, clone the repo and copy `skills/hallmark/` over, then re-apply the
 description. Check `build-ui/scripts/lint.mjs` still parses `--json` output.
+
+## affaan-m/ECC: MIT, Copyright (c) 2026 Affaan Mustafa
+https://github.com/affaan-m/ECC, `58749dc`, 2026-12-21
+
+No skill is copied. Three ideas are rewritten into files of mine:
+
+| ECC skill | Where it went |
+|---|---|
+| click-path-audit | the handlers bullet in `audit/dimensions/drift.md` and a Phase 3 hypothesis in `diagnosing-bugs` |
+| healthcare-phi-compliance | URLs, browser storage and client-facing errors in `agents/security-reviewer.md` |
+| database-migrations | the migration ask in `code-review` Step 4 |
+
+The plugin itself is not installed: its descriptions alone are about 33k
+tokens, and it turns on 30 hooks.
 
 ## The em dash rule applies to these too
 

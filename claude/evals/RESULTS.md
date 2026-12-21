@@ -15,6 +15,7 @@ summary lands in `runs/<date>/`; compare it with this table.
 | unslop | 6 × 3 | 91% | 75% | +16 | $0.10 / $0.07 |
 | writing-for-agents | 2 × 3 | 94% | 83% | +11 | $0.09 / $0.07 |
 | audit (errors) | 1 × 3 | 100% | 94% | +6 | $0.41 / $0.22 |
+| audit (drift, 2026-12-21) | 1 × 4 | 100% | 100% | 0 | $0.73 / $0.42 |
 | code-review, real bugs | 4 × 2 | 88% | 81% | +6 | $0.44–1.53 / $0.38–0.48 |
 | code-review, invented | 3 × 2 | 100% | 100% | 0 | $0.43–0.98 / $0.33–0.45 |
 | unslop, real-kind drafts | 3 × 3 | 74% | 74% | 0 | $0.10 / $0.07 |
@@ -27,6 +28,10 @@ summary lands in `runs/<date>/`; compare it with this table.
 - **barbeque**: the gain is format and restraint (the ratings, sauces and
   sides, waiting for go). Both arms caught the real flaw, an API key reading
   any user's data without consent.
+- **audit (drift)**: three buttons whose own calls cancel out, each through
+  another file. The bullet for them came from ECC on 2026-12-21. The skill
+  before that bullet found all three in 4 of 4 runs, and so did plain Opus, so
+  the bullet has no measured gain in detection.
 - **code-review**: the without arm gets Claude Code's built-in `code-review`.
   The real-bug cases rebuild four commits from my own repos that shipped a bug
   a later `fix:` repaired (open redirect, tenant scope bypassed by `unscoped`,

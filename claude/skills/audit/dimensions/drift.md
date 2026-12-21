@@ -35,6 +35,7 @@ One subagent each at scale.
    - Wizards on a numeric index with no guards; submit, auth, document, payment and onboarding lifecycles.
    - Transitions guarded by scattered ifs; one handler calling several setters that ought to change together.
    - A status field holding 4+ values with neither a reducer nor a machine.
+   - Handlers that undo themselves. First list every store action with the fields it sets and the fields it resets, following calls into other stores, hooks and helpers. Then walk each button, toggle and submit through its calls in order, plus any effect or subscription those writes trigger, and compare the final state with what the label promises. A later call that resets what an earlier one set is P1: `setStep("payment")` then `applyCoupon(code)`, where `applyCoupon` puts the step back to "cart".
    - Missing async guards: submit while submitting, logout during login, mutation while pending.
    - Backend: direct status assignment, `UPDATE` with no `WHERE` on the previous status, no CHECK or trigger, endpoints accepting any target status.
    - Look for an existing FSM library (XState, Robot, transitions, python-statemachine, looplab/fsm, aasm, statesman). Partial adoption is drift.
