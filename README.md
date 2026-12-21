@@ -31,6 +31,7 @@ This repository contains scripts and configuration files to quickly set up a con
   - `setup-linux.sh` - Setup script for Linux (Ubuntu/Debian-based)
   - `link-dotfiles.sh` - Symlinks all dotfiles + `claude/` into place (run by the setup scripts)
   - `lib/setup-common.sh` - Shared Node/Ruby/Python/PostgreSQL helpers used by both setup scripts
+  - `lib/worktree-env.sh` - Git hook, set in `gitconfig`, that copies `.env*` files and Rails keys into a new worktree. `lib/worktree-env.test.sh` checks it
   - `Brewfile` - Package definitions for Homebrew (macOS)
 
 ## Getting Started on a New Machine

@@ -37,6 +37,12 @@
 	smudge = git-lfs smudge -- %f
 	process = git-lfs filter-process
 
+# Every new worktree gets the main checkout's .env files. Runs beside a repo's
+# own hooks (config hooks need git 2.54 or newer; an older git ignores this).
+[hook "worktree-env"]
+	event = post-checkout
+	command = test ! -x ~/code/dotfiles/lib/worktree-env.sh || ~/code/dotfiles/lib/worktree-env.sh
+
 # Machine-specific git config (untracked, optional)
 [include]
 	path = ~/.gitconfig.local

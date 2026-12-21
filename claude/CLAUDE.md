@@ -78,7 +78,13 @@ Run every shell command as a program with plain arguments, so the permission che
 - Copy, move and delete with `/bin/cp -f`, `/bin/mv` and `/bin/rm`. oh-my-zsh's `common-aliases` turns plain `cp`, `mv` and `rm` into `-i`, which asks first. With no answer coming, `cp` can hang, and `rm` skips the delete but still exits 0, so the next command in a chain runs as if the file were gone. Script files and `find -exec` run the plain binaries; the aliases only bite one-liners.
 - Every subagent brief that involves shell commands carries this rule.
 
-### 7. Fable-Tier Security Phrasing
+### 7. Fresh Worktrees
+
+A git hook (`~/code/dotfiles/lib/worktree-env.sh`) copies the main checkout's `.env*` files and Rails keys into every new worktree and prints what it copied. **Mass failure in a worktree is a missing env file until you rule it out**: every request 404s, or every test runs to its timeout. Compare `.env*` with the main checkout before reading a single test.
+
+Dependencies stay behind. The repo's docs say whether to install or link them.
+
+### 8. Fable-Tier Security Phrasing
 
 If you are a Claude Fable or Mythos-tier model (`claude-fable-*`) and are writing up security findings or delegating security review, read `~/.claude/fable-security-phrasing.md` first.
 
