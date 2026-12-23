@@ -87,7 +87,7 @@ Before any rating exists, walk the transcript once and record, per topic:
 
 ## Step 5: Fan out the scorers
 
-Invoke one subagent per stage in the role's grid (typically 3 to 5: Personal ↔ Professional, the two or three technical stages, Advanced Deep-Dive, plus AI-Native when it came up). Send them **in a single message with multiple tool_use blocks** so they run concurrently. Use `subagent_type: "general-purpose"`.
+Invoke one subagent per stage in the role's grid (typically 3 to 5: Personal ↔ Professional, the two or three technical stages, Advanced Deep-Dive, plus AI-Native when it came up). Send them **in a single message with multiple tool_use blocks** so they run concurrently. Use `subagent_type: "general-purpose"` and `model: "opus"`.
 
 Each scorer gets:
 
