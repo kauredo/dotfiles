@@ -17,6 +17,7 @@ to run it.
 | A decision needs answers from someone else | `/to-questionnaire` |
 | Writing or reviewing docs, an RFC, a README or a spec | `/technical-writing` |
 | A draft needs AI tells stripped, especially text I didn't write | `/unslop` |
+| Names, taglines, a game idea or a poster, from a thin brief, or I call one generic | `/antialgorithm` |
 | Screens are being designed on a Claude Design canvas | `/design-loop` |
 | A change needs a demo video for a PR or a post | `/demo-video` |
 | A project site is done and worth a launch video | `/brag` |

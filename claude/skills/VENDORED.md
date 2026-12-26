@@ -75,7 +75,7 @@ https://github.com/anthropics/claude-code/tree/main/plugins/frontend-design
 
 | Skill | Local changes |
 |---|---|
-| frontend-design | rewritten around a "Mandatory preparation" block and a local "Match complexity to the vision" paragraph; upstream's typography, structure, motion, cliché-cluster, plan and writing rules merged in beside them on 2026-10-09; "confirm the subject with the client" skipped, since the preparation block covers it; the preparation block takes `docs/design-system.md` or a `build-ui` brief as its answer instead of asking again; em dashes replaced |
+| frontend-design | rewritten around a "Mandatory preparation" block and a local "Match complexity to the vision" paragraph; upstream's typography, structure, motion, cliché-cluster, plan and writing rules merged in beside them on 2026-10-09; "confirm the subject with the client" skipped, since the preparation block covers it; the preparation block takes `docs/design-system.md` or a `build-ui` brief as its answer instead of asking again; em dashes replaced; the "jot down notes" line points at antialgorithm's `moves.py` (2026-12-26) |
 
 Copied from the Claude plugin installation. The licence is stored beside the
 skill. The `frontend-design@claude-plugins-official` plugin is uninstalled, so
@@ -307,6 +307,22 @@ No skill is copied. Three ideas are rewritten into files of mine:
 
 The plugin itself is not installed: its descriptions alone are about 33k
 tokens, and it turns on 30 hooks.
+
+## mankidev/antialgorithm: MIT, Copyright (c) 2026 mankidev
+https://github.com/mankidev/antialgorithm, `71e13cd`, 2026-12-23
+
+| Skill | Local changes |
+|---|---|
+| antialgorithm | user-invoked (`disable-model-invocation: true`) with a one-line description, where upstream loads on any open creative choice; the seed step keeps one or two axes and drops the rest; "Check before showing" gained a fourth question, whether a real client could use it as-is; `check.py` runs through `uv run --with numpy --with pillow`; `seed.py` `clashes()` no longer fails `--only` rolls that keep a fixed-color method without a color |
+
+Dropped: the translated READMEs, `images/`, `CONTRIBUTING.md`,
+`scripts/pyproject.toml` and the `.claude-plugin/` manifest. `build-ui`'s
+`DIRECTIONS.md` §2 rolls `seed.py` and `frontend-design` keeps its moves log
+in `moves.py`, so those two skills call the scripts by path whether or not
+anyone invokes the skill. The local changes follow a blind eval on
+2026-12-26: the full skill scored highest on distinctness and lowest on
+usability, and our stack with its seed and the usability gate scored best
+on both together.
 
 ## The em dash rule applies to these too
 
