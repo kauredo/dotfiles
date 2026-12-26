@@ -94,7 +94,7 @@ Ask four questions about your answer:
 1. Could this be the answer to a different project? If yes, it is too general.
 2. Is this what most people would make first? If yes, move it.
 3. Can I say why this choice fits here, in one sentence, using a fact about this project? If not, the choice has no reason.
-4. Could a real client use it as-is? A poster reads as its subject at a glance, a tagline makes sense to someone walking past the window, a name works without its explanation. If not, move it back toward usable.
+4. Could a real client use it as-is? A poster reads as its subject at a glance, a tagline makes sense to someone walking past the window, a name works without its explanation. If not, move it back toward usable. A move that adds a claim about the product, or a number a metaphor implies, gets checked against the source before you keep it.
 
 Write all text in the work in the language the user wrote in, unless the user's standing rules name another language for that kind of text, such as one fixed language for code, project names, game names or a store page. Those rules win. The seed's setting and region may shape the look and the names of people and places, but dates, times, lineups, buttons, labels and all other words stay in the language chosen this way.
 

@@ -313,7 +313,7 @@ https://github.com/mankidev/antialgorithm, `71e13cd`, 2026-12-23
 
 | Skill | Local changes |
 |---|---|
-| antialgorithm | user-invoked (`disable-model-invocation: true`) with a one-line description, where upstream loads on any open creative choice; the seed step keeps one or two axes and drops the rest; "Check before showing" gained a fourth question, whether a real client could use it as-is; `check.py` runs through `uv run --with numpy --with pillow`; `seed.py` `clashes()` no longer fails `--only` rolls that keep a fixed-color method without a color |
+| antialgorithm | user-invoked (`disable-model-invocation: true`) with a one-line description, where upstream loads on any open creative choice; the seed step keeps one or two axes and drops the rest; "Check before showing" gained a fourth question, whether a real client could use it as-is, which also checks any product claim or metaphor number the move adds against the source (2026-12-26, after two blocked UpSpeech drafts); `check.py` runs through `uv run --with numpy --with pillow`; `seed.py` `clashes()` no longer fails `--only` rolls that keep a fixed-color method without a color |
 
 Dropped: the translated READMEs, `images/`, `CONTRIBUTING.md`,
 `scripts/pyproject.toml` and the `.claude-plugin/` manifest. `build-ui`'s
