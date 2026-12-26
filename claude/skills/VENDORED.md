@@ -125,7 +125,7 @@ https://github.com/emilkowalski/skills
 
 | Skill | Local changes |
 |---|---|
-| apple-design | em dashes replaced (headings take a colon, prose a comma) |
+| apple-design | em dashes replaced (headings take a colon, prose a comma); the `will-change` line drops its link to upstream's `animation-performance`, which is not vendored; refreshed from upstream 82d613b on 2026-12-26 |
 
 Installed with `npx skills add emilkowalski/skills@apple-design -g`, then moved
 here and removed from the `npx skills` lock, so `npx skills update` no longer
