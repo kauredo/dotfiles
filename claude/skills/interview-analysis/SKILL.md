@@ -16,7 +16,7 @@ The rubrics are not yours to invent. They live in `~/Notes/03_Resources/intervie
 >
 > Banned outright: significance-inflation verbs ("demonstrates", "showcases", "underscores", "exemplifies"), "robust", "comprehensive", "crucial", "solid grasp of", rule-of-three padding, tidy summary closers, and "reads"/"holds up" as evaluation verbs. Do not write "he demonstrated strong understanding of X" when "he knows X, and he gave a real example" says it. Do not narrate your own process ("I traced every answer", "after reviewing the transcript").
 >
-> **Concrete over abstract, always.** "He reads the SQL first, counts the queries, then questions the data model" beats "shows strong performance instincts". "It took about thirteen minutes and I had to hand him the answer" beats "required significant guidance". The best line in a write-up is a specific behaviour with a number attached.
+> **Concrete over abstract, always.** "She opens the query plan before she touches the code" beats "shows strong performance instincts". "Four hints, and I still had to give her the answer" beats "required significant guidance". The best line in a write-up is a specific behaviour with a number attached.
 >
 > **Sentence length must vary.** Some bullets are four words. Some run two clauses. Uniform 15-word bullets are the single loudest tell.
 >
@@ -80,7 +80,7 @@ Before any rating exists, walk the transcript once and record, per topic:
 - **What the interviewer actually asked**, including the follow-ups. The question that was asked bounds what you can score.
 - **What the candidate said**, in enough concrete detail to quote or closely paraphrase later. Specifics are the whole value of the report.
 - **Who supplied the answer.** This is the single most important column and the easiest to get wrong. Track whether the candidate arrived somewhere on their own, after a nudge, after a scenario was handed to them, or only after the interviewer said the answer out loud. **An answer the interviewer supplied is not evidence the candidate knew it.** A candidate whose first instinct was wrong and who was walked to the right answer over four exchanges scores on the first instinct, with the correction noted.
-- **Time spent**, when the transcript has timestamps. "Thirteen minutes on one question with the answer handed over at the end" is a fact about the candidate, and it belongs in the report.
+- **Time spent**, when the transcript has timestamps. "Nine minutes on one question with the answer handed over at the end" is a fact about the candidate, and it belongs in the report.
 - **What the candidate volunteered unprompted.** Raising monitoring before being asked about it is worth more than answering a direct question about monitoring.
 - **Honesty and bluffing.** Note every "I don't know" and every claim that outran the candidate's actual experience. Both are load-bearing. A candidate who never bluffs is a different hire from one who does, at the same score.
 - **Whether the topic was actually probed.** An area the interviewer raised once and let drop is not a measured weakness. Mark it unprobed.
@@ -109,7 +109,7 @@ Tell the user which scorers you are running in one line.
 Scorers are generous. They pattern-match a plausible-sounding answer to the level-3 text, then drift up from there. Before aggregating, re-read `reference/calibration.md` and then the transcript passage behind every rating of 3 or higher, and check five things:
 
 - **Is this a 4 that should be a 3?** The default failure. A fluent, correct, experience-backed answer with no trade-off named and no measurement named is a 3. A 4 is the Senior bar and needs the rubric's differentiator actually present in the transcript. A 5 is Senior II and you should expect to award none.
-- **Did the candidate get there first, or get walked there?** Re-read the exchange in full, not the scorer's summary. The most common single-rating error is scoring the end of a long exchange: the candidate's opening instinct was to hardcode the endpoint in twenty places, the shared wrapper appeared only after the interviewer pushed, and the rating belongs on the first instinct.
+- **Did the candidate get there first, or get walked there?** Re-read the exchange in full, not the scorer's summary. The most common single-rating error is scoring the end of a long exchange: the candidate's opening instinct was wrong, the right design appeared only after the interviewer pushed, and the rating belongs on the first instinct.
 - **Is the rubric's named differentiator actually present?** Most level-4 and level-5 definitions turn on exactly one element: a metric or measurement tool, an invalidation strategy, a stated trade-off, a named framework, a number. Absent means capped, regardless of fluency.
 - **Would this rating survive the candidate reading it?** Every rating must be defensible from a line you can quote. If you cannot point at the transcript, drop it to what you can point at.
 - **Does the prose match the number, and if not, which one is wrong?** Usually the number. "His best answer of the session" is a relative judgment and does not lift an absolute rating, so expect to write admiring bullets under a 3. When they conflict, fix the prose by naming what capped the rating, not the rating by inflating it to match the praise.
@@ -218,9 +218,9 @@ than as apologies.>
 Rules for the body:
 
 - **Every stage rating gets at least one bullet that could only have been written about this candidate.** A bullet that would fit any candidate at that score is filler. Cut it.
-- **Name the gap, do not gesture at it.** "He said nothing about transactions, idempotency, CSRF or audit logs" works. "Limited depth on data safety" does not.
+- **Name the gap, do not gesture at it.** "She never mentioned retries, timeouts, rate limits or a dead-letter queue" works. "Limited depth on failure handling" does not.
 - **Give credit where the answer was genuinely good**, in the same plain register as the criticism. Do not soften a weakness by pairing it with a compliment in the same sentence.
-- **Say what was unprobed, twice.** Once in the stage bullet where it matters, in the interviewer's own voice ("I did not push him back to it, so treat this half as partly unprobed"), and once in the `Not probed` section as a flat list. An area the interview never reached is a hole in the evidence, not a candidate weakness, and a write-up that scores one as the other loses the reader's trust in all the other ratings.
+- **Say what was unprobed, twice.** Once in the stage bullet where it matters, in the interviewer's own voice ("I ran out of time before the follow-up, so this half was never really tested"), and once in the `Not probed` section as a flat list. An area the interview never reached is a hole in the evidence, not a candidate weakness, and a write-up that scores one as the other loses the reader's trust in all the other ratings.
 - **The competency table is a roll-up, not new scoring.** Each competency row in the grid cuts across several stages. Derive its rating from the stage ratings that evidenced it and say which ones in the Basis column. When a competency was never meaningfully exercised, write `not assessed` rather than averaging your way to a number.
 - **`not assessed` applies to stage rows too, and it is not a failure of the report.** A row whose defining activity never happened gets `not assessed` plus the reason, in the table and again in `Not probed`. Writing a number there because the table looks incomplete without one is the worse outcome: it reads as measured and it is not.
 - **When a question block was refiled under a different competency, say so where the ratings appear**, in one italic line under the heading. The reader needs to know why those questions are not where the kit would have put them.
@@ -232,7 +232,7 @@ Rules for the body:
 Same ratings, same named gaps, same specificity. What changes:
 
 - Drop hire language entirely. No recommendation, no level-and-track call, no Strong Yes / Yes scale.
-- Drop commentary on how the session felt to run. "It took thirteen minutes and I had to hand him the answer" becomes "this one took a while to land, and the piece that was missing was X".
+- Drop commentary on how the session felt to run. "Four hints, and I still had to give her the answer" becomes "this one took a while to land, and the piece that was missing was X".
 - Keep the "what would have moved this up a point" element from every scorer and make it the most prominent part of each section. That is the entire value of the document to the person receiving it.
 - Keep the honest gaps. Softening them wastes the candidate's time, which is the one thing this document exists to save.
 

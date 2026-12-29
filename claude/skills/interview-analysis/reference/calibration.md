@@ -63,116 +63,56 @@ vibe.
 
 ## Worked example
 
-An anonymized write-up filed after a real second-round technical interview. Senior Full-Stack (Rails)
-req. Read it for two things: the register of the prose, and the fact that the highest rating in the
-whole document is a 3.
-
----
-
-**Note:** Overall Recommendation is a yes, leveled as Mid Full-Stack Engineer rather than Senior
-Full-Stack Engineer.
-
-**TLDR**
-
-- Solid Mid backend engineer. Not a Senior, and not full-stack.
-- He is strong on anything he has done before (error handling, production monitoring and query
-  performance were all good answers), and weaker on anything he has not done before. The answers
-  simply stop there.
-- Two gaps matter for this project. He does not understand API backward compatibility very well, and
-  he had no answer for protecting write operations from data corruption.
-- Frontend is his weakest area. He says so himself.
-- Honest all session. He never bluffed once. He asked for feedback on his own performance, then
-  committed to fixing the gap I pointed out.
-
-**AI-Native Development.** Rating: 3/5
-
-- Uses an agentic CLI every day. Wrote his own rules file describing how he wants the agent to work.
-- One rule came from a real incident. Two developers created migrations with the same timestamp, so
-  now he forces the framework to generate them.
-- He reviews every file the agent writes. He asks about syntax he does not recognize. He wants to
-  defend the code as if he wrote it himself.
-- He could not explain how his own rules file gets loaded. That is a basic gap.
-- He has built no commands, hooks or MCP integrations. He does not use subagents. He will not let the
-  agent commit, which costs him speed without buying much safety.
-
-**Web Fundamentals.** Ratings: Caching and Performance 3/5, Data and Persistence 3/5,
-API Versioning 2/5
-
-- Good performance instincts. He reads the SQL first, counts the queries, then questions the data
-  model. Caching comes last. He gave a real example from his own codebase.
-- He knows one caching strategy: Redis. No HTTP caching, no CDN. He named no measurement tools at all.
-- The database write flow was his cleanest answer. Correct and fluent from form to response, with no
-  help from me.
-- Versioning is a real weakness. He only knows URL versioning. He could not follow the problem of an
-  old mobile app calling a changed endpoint. It took about thirteen minutes and I had to hand him the
-  answer.
-
-**Advanced Deep-Dive.** Ratings: System Design 2/5, Testing and Quality 2/5
-
-- On scaling he named read replicas and a message bus. Then he stopped and said the rest is DevOps
-  work.
-- He never mentioned caching or a CDN, even though we had discussed Redis earlier. Load balancers
-  came only after I pushed.
-- On quality he answered about process rather than testing. That part was strong. Code owners per
-  service, mandatory cross-team review, linting and automated review tools.
-- He only mentioned unit tests. No integration tests, no end-to-end tests, no frameworks named. I did
-  not push him back to it, so treat this half as partly unprobed.
-
-**Final Summary**
-
-Candidate is honest, easy to talk to and clearly coachable. Where he has hands-on experience he
-reasons well and brings real examples. Where he does not, he has little to offer, and he says so
-rather than bluffing. For this role that boundary falls in the wrong places: API compatibility, write
-safety, architecture and the whole frontend. He is a Mid backend engineer, which is what round 1
-concluded too. Recommend advancing him to the management round as a Mid Back-End, not as a Senior
-Full-Stack.
-
----
+An anonymized write-up filed after a real second-round technical interview. It is a real person's
+evaluation, so it stays out of the repo: read `calibration-example.local.md` beside this file. Read it
+for two things: the register of the prose, and the fact that the highest rating in the whole document
+is a 3. If the file is missing, say so and ask for an anonymized example before scoring.
 
 ## What to copy from that example
 
 **The ceiling.** Nothing above 3, in a write-up that calls three separate answers good. That is
 correct under this calibration, not an oversight.
 
-**Bullets that carry a fact, not an assessment.** "He reads the SQL first, counts the queries, then
-questions the data model" is a behaviour. "Shows strong performance instincts" is a label. The first
-one is why the reader trusts the rating.
+**Bullets that carry a fact, not an assessment.** A bullet that says what the candidate did, in the
+order they did it, is a behaviour. "Shows strong performance instincts" is a label. The behaviour is
+why the reader trusts the rating.
 
-**Numbers where they exist.** "About thirteen minutes and I had to hand him the answer" is worth more
-than any adjective.
+**Numbers where they exist.** How long a question took, and whether the answer had to be handed
+over, is worth more than any adjective.
 
-**The gap named as a list of absences.** "He said nothing about transactions, idempotency, CSRF or
-audit logs" beats "limited depth on data safety", because the reader can check it.
+**The gap named as a list of absences.** Listing the things the candidate never mentioned beats
+"limited depth on data safety", because the reader can check it.
 
 **A gap stated flatly, then the credit stated flatly.** No pairing a weakness with a compliment
 inside one sentence to soften it. Separate bullets, plain register in both.
 
-**The unprobed admission.** "I did not push him back to it, so treat this half as partly unprobed"
-is the line that makes the rest of the document credible.
+**The unprobed admission.** The bullet where the interviewer says they did not push on a topic, so
+that half is partly unprobed, is the line that makes the rest of the document credible.
 
-**The level call as its own sentence.** Not "slightly below Senior" but "he is a Mid backend
-engineer", followed by the track to advance him on. The recommendation and the level are two
+**The level call as its own sentence.** Not "slightly below Senior" but the level and track the
+candidate is at, followed by the track to advance them on. The recommendation and the level are two
 separate findings.
+
+The local file quotes the line behind each of these.
 
 ## A miss to avoid
 
-A first pass at this same transcript, scored without this calibration file, made four errors worth
-naming because they are the errors you will make:
+A first pass at the example's transcript, scored without this calibration file, made four errors
+worth naming because they are the errors you will make:
 
 1. **It scored a 4 on two stages.** Under the real calibration both were 3s. The answers were fluent
    and experience-backed, and that is a 3.
-2. **It scored API Abstraction a 3 by reading only the end of the exchange.** The candidate's opening
-   instinct was to hardcode the endpoint everywhere. The shared wrapper appeared only after the
-   interviewer pushed. Correct rating is 2, on the first instinct.
-3. **It never questioned the level.** It scored against the Senior Full-Stack req all the way through
-   and concluded "yes, but not a strong yes", which is a confidence call. The actual finding was a
+2. **It scored one stage a 3 by reading only the end of the exchange.** The candidate's opening
+   instinct was wrong, and the right answer appeared only after the interviewer pushed. Correct
+   rating is 2, on the first instinct.
+3. **It never questioned the level.** It scored against the req's level all the way through and
+   concluded "yes, but not a strong yes", which is a confidence call. The actual finding was a
    track and level mismatch, and it was the most useful thing in the room.
-4. **It produced a number for a stage row whose activity never happened.** The practical coding
-   exercise was skipped in both technical rounds. The Stack Knowledge row is written around locating
-   code, adding tests and verifying results, so a block of conceptual questions cannot score it. Both
-   the first pass and the filed write-up put those questions under that heading anyway, because the
-   kit's stage names invite it. The row should read `not assessed`, and the skipped exercise is the
-   single largest evidence hole on a Senior req, because nobody watched the candidate write code.
+4. **It produced a number for a stage row whose activity never happened.** The practical exercise
+   was skipped. A row written around doing the work cannot be scored from a block of conceptual
+   questions, even when the kit's stage names invite it. The row should read `not assessed`, and a
+   skipped exercise is the largest evidence hole a write-up can have, because nobody watched the
+   candidate write code.
 
 ## Use the example for register, not as a lookup table
 
