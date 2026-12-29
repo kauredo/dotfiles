@@ -73,45 +73,46 @@ is a 3. If the file is missing, say so and ask for an anonymized example before 
 **The ceiling.** Nothing above 3, in a write-up that calls three separate answers good. That is
 correct under this calibration, not an oversight.
 
-**Bullets that carry a fact, not an assessment.** "He reads the SQL first, counts the queries, then
-questions the data model" is a behaviour. "Shows strong performance instincts" is a label. The first
-one is why the reader trusts the rating.
+**Bullets that carry a fact, not an assessment.** A bullet that says what the candidate did, in the
+order they did it, is a behaviour. "Shows strong performance instincts" is a label. The behaviour is
+why the reader trusts the rating.
 
-**Numbers where they exist.** "About thirteen minutes and I had to hand him the answer" is worth more
-than any adjective.
+**Numbers where they exist.** How long a question took, and whether the answer had to be handed
+over, is worth more than any adjective.
 
-**The gap named as a list of absences.** "He said nothing about transactions, idempotency, CSRF or
-audit logs" beats "limited depth on data safety", because the reader can check it.
+**The gap named as a list of absences.** Listing the things the candidate never mentioned beats
+"limited depth on data safety", because the reader can check it.
 
 **A gap stated flatly, then the credit stated flatly.** No pairing a weakness with a compliment
 inside one sentence to soften it. Separate bullets, plain register in both.
 
-**The unprobed admission.** "I did not push him back to it, so treat this half as partly unprobed"
-is the line that makes the rest of the document credible.
+**The unprobed admission.** The bullet where the interviewer says they did not push on a topic, so
+that half is partly unprobed, is the line that makes the rest of the document credible.
 
-**The level call as its own sentence.** Not "slightly below Senior" but "he is a Mid backend
-engineer", followed by the track to advance him on. The recommendation and the level are two
+**The level call as its own sentence.** Not "slightly below Senior" but the level and track the
+candidate is at, followed by the track to advance them on. The recommendation and the level are two
 separate findings.
+
+The local file quotes the line behind each of these.
 
 ## A miss to avoid
 
-A first pass at this same transcript, scored without this calibration file, made four errors worth
-naming because they are the errors you will make:
+A first pass at the example's transcript, scored without this calibration file, made four errors
+worth naming because they are the errors you will make:
 
 1. **It scored a 4 on two stages.** Under the real calibration both were 3s. The answers were fluent
    and experience-backed, and that is a 3.
-2. **It scored API Abstraction a 3 by reading only the end of the exchange.** The candidate's opening
-   instinct was to hardcode the endpoint everywhere. The shared wrapper appeared only after the
-   interviewer pushed. Correct rating is 2, on the first instinct.
-3. **It never questioned the level.** It scored against the Senior Full-Stack req all the way through
-   and concluded "yes, but not a strong yes", which is a confidence call. The actual finding was a
+2. **It scored one stage a 3 by reading only the end of the exchange.** The candidate's opening
+   instinct was wrong, and the right answer appeared only after the interviewer pushed. Correct
+   rating is 2, on the first instinct.
+3. **It never questioned the level.** It scored against the req's level all the way through and
+   concluded "yes, but not a strong yes", which is a confidence call. The actual finding was a
    track and level mismatch, and it was the most useful thing in the room.
-4. **It produced a number for a stage row whose activity never happened.** The practical coding
-   exercise was skipped in both technical rounds. The Stack Knowledge row is written around locating
-   code, adding tests and verifying results, so a block of conceptual questions cannot score it. Both
-   the first pass and the filed write-up put those questions under that heading anyway, because the
-   kit's stage names invite it. The row should read `not assessed`, and the skipped exercise is the
-   single largest evidence hole on a Senior req, because nobody watched the candidate write code.
+4. **It produced a number for a stage row whose activity never happened.** The practical exercise
+   was skipped. A row written around doing the work cannot be scored from a block of conceptual
+   questions, even when the kit's stage names invite it. The row should read `not assessed`, and a
+   skipped exercise is the largest evidence hole a write-up can have, because nobody watched the
+   candidate write code.
 
 ## Use the example for register, not as a lookup table
 
