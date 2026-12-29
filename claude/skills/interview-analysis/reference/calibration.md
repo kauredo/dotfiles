@@ -63,71 +63,10 @@ vibe.
 
 ## Worked example
 
-An anonymized write-up filed after a real second-round technical interview. Senior Full-Stack (Rails)
-req. Read it for two things: the register of the prose, and the fact that the highest rating in the
-whole document is a 3.
-
----
-
-**Note:** Overall Recommendation is a yes, leveled as Mid Full-Stack Engineer rather than Senior
-Full-Stack Engineer.
-
-**TLDR**
-
-- Solid Mid backend engineer. Not a Senior, and not full-stack.
-- He is strong on anything he has done before (error handling, production monitoring and query
-  performance were all good answers), and weaker on anything he has not done before. The answers
-  simply stop there.
-- Two gaps matter for this project. He does not understand API backward compatibility very well, and
-  he had no answer for protecting write operations from data corruption.
-- Frontend is his weakest area. He says so himself.
-- Honest all session. He never bluffed once. He asked for feedback on his own performance, then
-  committed to fixing the gap I pointed out.
-
-**AI-Native Development.** Rating: 3/5
-
-- Uses an agentic CLI every day. Wrote his own rules file describing how he wants the agent to work.
-- One rule came from a real incident. Two developers created migrations with the same timestamp, so
-  now he forces the framework to generate them.
-- He reviews every file the agent writes. He asks about syntax he does not recognize. He wants to
-  defend the code as if he wrote it himself.
-- He could not explain how his own rules file gets loaded. That is a basic gap.
-- He has built no commands, hooks or MCP integrations. He does not use subagents. He will not let the
-  agent commit, which costs him speed without buying much safety.
-
-**Web Fundamentals.** Ratings: Caching and Performance 3/5, Data and Persistence 3/5,
-API Versioning 2/5
-
-- Good performance instincts. He reads the SQL first, counts the queries, then questions the data
-  model. Caching comes last. He gave a real example from his own codebase.
-- He knows one caching strategy: Redis. No HTTP caching, no CDN. He named no measurement tools at all.
-- The database write flow was his cleanest answer. Correct and fluent from form to response, with no
-  help from me.
-- Versioning is a real weakness. He only knows URL versioning. He could not follow the problem of an
-  old mobile app calling a changed endpoint. It took about thirteen minutes and I had to hand him the
-  answer.
-
-**Advanced Deep-Dive.** Ratings: System Design 2/5, Testing and Quality 2/5
-
-- On scaling he named read replicas and a message bus. Then he stopped and said the rest is DevOps
-  work.
-- He never mentioned caching or a CDN, even though we had discussed Redis earlier. Load balancers
-  came only after I pushed.
-- On quality he answered about process rather than testing. That part was strong. Code owners per
-  service, mandatory cross-team review, linting and automated review tools.
-- He only mentioned unit tests. No integration tests, no end-to-end tests, no frameworks named. I did
-  not push him back to it, so treat this half as partly unprobed.
-
-**Final Summary**
-
-Candidate is honest, easy to talk to and clearly coachable. Where he has hands-on experience he
-reasons well and brings real examples. Where he does not, he has little to offer, and he says so
-rather than bluffing. For this role that boundary falls in the wrong places: API compatibility, write
-safety, architecture and the whole frontend. He is a Mid backend engineer, which is what round 1
-concluded too. Recommend advancing him to the management round as a Mid Back-End, not as a Senior
-Full-Stack.
-
----
+An anonymized write-up filed after a real second-round technical interview. It is a real person's
+evaluation, so it stays out of the repo: read `calibration-example.local.md` beside this file. Read it
+for two things: the register of the prose, and the fact that the highest rating in the whole document
+is a 3. If the file is missing, say so and ask for an anonymized example before scoring.
 
 ## What to copy from that example
 

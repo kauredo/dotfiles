@@ -3,3 +3,6 @@ __pycache__/
 claude/skills/*/evals/results/
 claude/evals/context-ab/evals/
 claude/evals/plugins/*/evals/results/
+
+# A real evaluation, kept on this machine only.
+claude/skills/interview-analysis/reference/*.local.md

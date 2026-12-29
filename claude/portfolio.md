@@ -56,7 +56,7 @@ Columns:
 | D&D Project | web | product | local:node | game-tool | personal/dnd-project |
 | D&D Riders | web | product | local:node | game-tool | personal/dnd-riders |
 | Marketing | web | marketing | local:node | saas-marketing | personal/marketing |
-| UpSpeech | web app | product | local:docker (`./dev.sh start`, http://localhost:3051, demo users `client|therapist|admin|owner@upspeech.app` / password123) | therapy-app | upspeech/app-frontend |
+| UpSpeech | web app | product | local:docker (`./dev.sh start`, http://localhost:3051, demo users and their password are in app-backend's dev seeds) | therapy-app | upspeech/app-frontend |
 | UpSpeech | mobile app | mobile | local:expo (iOS sim against localhost:3050) | therapy-mobile-app | upspeech/app-mobile |
 
 ## Skipped
